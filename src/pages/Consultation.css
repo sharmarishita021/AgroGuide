@@ -713,3 +713,446 @@
   .request-dialog { padding: 22px; }
   .cq-ticket-top { flex-direction: column; gap: 6px; }
 }
+
+/* Advisory Tiers & Status Tracker */
+.cs-tiers-section {
+  margin-bottom: 24px;
+}
+
+.cs-tiers-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.cs-tiers-head h2 {
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: var(--cs-pine-dark);
+  margin: 0;
+}
+
+.cs-tiers-head span {
+  font-size: 0.85rem;
+  color: var(--cs-forest-mid);
+}
+
+.cs-tiers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.cs-tier-card {
+  text-align: left;
+  padding: 16px;
+  border-radius: 14px;
+  border: 2px solid var(--cs-sage-pale);
+  background: #ffffff;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s, background-color 0.15s;
+}
+
+.cs-tier-card:hover,
+.cs-tier-card.active {
+  border-color: var(--cs-emerald);
+  background: #f0fdf4;
+  transform: translateY(-2px);
+}
+
+.cs-tier-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.cs-tier-price {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--cs-mint-mist);
+  color: var(--cs-pine-dark);
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.cs-tier-sla {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--cs-forest-mid);
+}
+
+.cs-tier-card h3 {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--cs-pine-dark);
+  margin: 0 0 6px;
+}
+
+.cs-tier-card p {
+  font-size: 0.84rem;
+  color: #475569;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.cs-tracker-section {
+  margin-top: 28px;
+}
+
+.cs-tracker-section h2 {
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: var(--cs-pine-dark);
+  margin-bottom: 14px;
+}
+
+.cs-tracker-list {
+  display: grid;
+  gap: 14px;
+}
+
+.cs-tracker-card {
+  background: #ffffff;
+  border: 2px solid var(--cs-sage-pale);
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.cs-tracker-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.cs-tracker-meta {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--cs-forest-mid);
+  margin-top: 2px;
+}
+
+.cs-stepper {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.cs-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #f1f5f9;
+  color: #64748b;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.cs-step.done {
+  background: #dcfce7;
+  color: #14532d;
+}
+
+.cs-step-dot {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.cq-tier-tag {
+  font-weight: 600;
+  color: var(--cs-forest-mid);
+  font-size: 0.84rem;
+}
+
+@media (max-width: 900px) {
+  .cs-tiers-grid,
+  .cs-stepper {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Context Auto-Fill, Helpline Bridge, Symptoms & Case Thread */
+.cs-context-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: #ffffff;
+  border: 2px solid var(--cs-sage-pale);
+  border-radius: 16px;
+  padding: 18px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--cs-shadow-sm);
+}
+
+.cs-context-items {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  align-items: center;
+  flex: 1;
+}
+
+.cs-ctx-label {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--cs-forest-mid);
+  margin-bottom: 3px;
+}
+
+.cs-context-items strong {
+  font-size: 0.94rem;
+  color: var(--cs-pine-dark);
+}
+
+.cs-helpline-bridge {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #f0fdf4;
+  border: 1.5px solid #86efac;
+}
+
+.cs-helpline-bridge.urgent {
+  background: #fef2f2;
+  border-color: #fca5a5;
+}
+
+.cs-helpline-tag {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #14532d;
+}
+
+.cs-helpline-bridge.urgent .cs-helpline-tag {
+  color: #991b1b;
+}
+
+.cs-helpline-bridge p {
+  margin: 2px 0 0;
+  font-size: 0.8rem;
+  color: #334155;
+  max-width: 260px;
+}
+
+.cs-helpline-btn {
+  padding: 9px 14px;
+  border-radius: 8px;
+  background: #15803d;
+  color: #ffffff !important;
+  font-size: 0.82rem;
+  font-weight: 800;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.cs-helpline-bridge.urgent .cs-helpline-btn {
+  background: #dc2626;
+}
+
+.cs-helpline-btn.full {
+  display: block;
+  text-align: center;
+  margin-top: 8px;
+}
+
+.cs-sidebar-urgent-box {
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 10px;
+  background: #fef2f2;
+  border: 1.5px solid #fca5a5;
+  font-size: 0.82rem;
+  color: #7f1d1d;
+}
+
+.cs-sidebar-urgent-box p {
+  margin: 4px 0 0;
+  color: #7f1d1d;
+}
+
+.cc-card-inst {
+  margin: 4px 0 0;
+  font-size: 0.78rem;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.cs-stepper {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.cs-symptom-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 10px;
+}
+
+.cs-symptom-chip {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #ecfdf5;
+  border: 1px solid #86efac;
+  color: #064e3b;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.cs-thread-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 12px;
+  margin-top: 8px;
+}
+
+.cs-thread-item {
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.cs-thread-item:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.cs-thread-meta {
+  font-size: 0.76rem;
+  color: #475569;
+  margin-bottom: 2px;
+}
+
+.cs-thread-item p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: #0f172a;
+}
+
+.cs-thread-reply-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.cs-outcome-box {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #fffbeb;
+  border: 1.5px solid #fde68a;
+}
+
+.cs-outcome-q {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #78350f;
+  margin-bottom: 8px;
+}
+
+.cs-outcome-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.cs-outcome-actions input {
+  flex: 1;
+  min-width: 220px;
+}
+
+.cs-dialog-autofill-note {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #14532d;
+  font-size: 0.82rem;
+  margin-bottom: 14px;
+}
+
+.cs-dialog-symptoms {
+  margin-bottom: 14px;
+}
+
+.cs-sym-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--cs-forest-mid);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.cs-sym-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.cs-sym-pill {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1.5px solid var(--cs-mint-soft);
+  background: #ffffff;
+  color: var(--cs-pine-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cs-sym-pill.selected {
+  background: #15803d;
+  border-color: #15803d;
+  color: #ffffff;
+}
+
+.cs-dialog-urgent-strip {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+  color: #991b1b;
+  font-size: 0.82rem;
+  margin-bottom: 12px;
+}
+
+.cq-ticket-submeta,
+.cq-weather-note {
+  font-size: 0.78rem;
+  color: #475569;
+  margin-top: 2px;
+}
+
+@media (max-width: 900px) {
+  .cs-stepper {
+    grid-template-columns: 1fr;
+  }
+}

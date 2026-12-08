@@ -1,0 +1,212 @@
+export const RESIDUE_OPTION_IMAGES = {
+  seeder: 'https://images.unsplash.com/photo-1592878904946-b3cd8ae243d0?auto=format&fit=crop&w=700&q=80',
+  baling: 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=700&q=80',
+  biodecomposer: 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=700&q=80'
+};
+
+export const RESIDUE_BUYERS = [
+  {
+    id: 'buyer-cbg-samrala',
+    name: 'Samrala Bio-CNG & CBG Energy Plant',
+    facilityCode: 'CBG-PB-01',
+    type: 'CBG / Bio-CNG',
+    pickupMode: 'Ex-Situ Plant Pickup',
+    ratePerTonne: 1650,
+    condition: 'Baled straw (moisture <= 18%), Ex-Situ Plant Pickup',
+    minTonnes: 20,
+    distanceKm: 14,
+    balerSupport: 'Plant-linked baler available on request',
+    deductionPerTonne: 120,
+    imageUrl: 'https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=600&q=80',
+    verified: true
+  },
+  {
+    id: 'buyer-pellet-khanna',
+    name: 'Malwa Biomass Pellet & Co-Firing Unit',
+    facilityCode: 'PEL-PB-04',
+    type: 'Pellet / Co-Firing',
+    pickupMode: 'Farm-Gate Pickup',
+    ratePerTonne: 1480,
+    condition: 'Baled or chopped dry straw, Farm-Gate Pickup',
+    minTonnes: 15,
+    distanceKm: 19,
+    balerSupport: 'Loader & tipper included above 15 Tonnes',
+    deductionPerTonne: 80,
+    imageUrl: 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=600&q=80',
+    verified: true
+  },
+  {
+    id: 'buyer-fodder-ludhiana',
+    name: 'Ludhiana Dairy & Fodder Aggregators',
+    facilityCode: 'FDR-PB-09',
+    type: 'Dairy / Fodder',
+    pickupMode: 'Farm-Gate Trolley Pickup',
+    ratePerTonne: 1320,
+    condition: 'Dry loose or bundled straw, Immediate Trolley Pickup',
+    minTonnes: 8,
+    distanceKm: 9,
+    balerSupport: 'No baler needed — loose trolley loading',
+    deductionPerTonne: 40,
+    imageUrl: 'https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=600&q=80',
+    verified: true
+  },
+  {
+    id: 'buyer-chc-jagraon',
+    name: 'Jagraon CHC Baler & Aggregation Hub',
+    facilityCode: 'CHC-PB-12',
+    type: 'CHC Baler Operator',
+    pickupMode: 'Farm-Gate Baler + Pickup',
+    ratePerTonne: 1540,
+    condition: 'Standing stubble cleared via CHC Baler + Rake',
+    minTonnes: 25,
+    distanceKm: 22,
+    balerSupport: 'Full CHC Baler + Rake + Transport package',
+    deductionPerTonne: 150,
+    imageUrl: 'https://images.unsplash.com/photo-1592878904946-b3cd8ae243d0?auto=format&fit=crop&w=600&q=80',
+    verified: true
+  }
+];
+
+export const SERVICE_CATEGORIES = [
+  'All Services',
+  'Tractors',
+  'Land Prep & Ploughing',
+  'Harvesting & Residue Handling',
+  'Farm Labour & Field Crews'
+];
+
+export const SESSION_SLOTS = [
+  { id: 'morning', label: 'Morning (06:00 - 11:00)', hours: 5, demandMultiplier: 1.08, note: 'Peak dew-free window (+8% demand)' },
+  { id: 'afternoon', label: 'Afternoon (12:00 - 17:00)', hours: 5, demandMultiplier: 1.0, note: 'Standard daytime rate' },
+  { id: 'evening', label: 'Evening / Night Shift (18:00 - 22:00)', hours: 4, demandMultiplier: 0.94, note: 'Off-peak cooler shift (-6% discount)' },
+  { id: 'fullday', label: 'Full Day (06:00 - 18:00)', hours: 10, demandMultiplier: 0.95, note: 'Full-day bundle (-5% discount)' }
+];
+
+export const FARM_SERVICE_PROVIDERS = [
+  {
+    id: 'srv-tractor-55',
+    name: 'Satnam Singh CHC — 55 HP Tractor + Happy Seeder',
+    hubBadge: 'VERIFIED CHC HUB',
+    category: 'Land Prep & Ploughing',
+    implements: ['Happy Seeder', 'Super Seeder', 'Rotavator', 'Cultivator'],
+    district: 'Ludhiana',
+    distanceKm: 6,
+    baseRatePerAcre: 1550,
+    operatorChargePerSession: 600,
+    supportsSelfDrive: true,
+    fuelRatePerKm: 22,
+    subsidyDiscount: 350,
+    etaMinutes: 35,
+    jobsCompleted: 148,
+    rating: 4.9,
+    imageUrl: 'https://images.unsplash.com/photo-1592878904946-b3cd8ae243d0?auto=format&fit=crop&w=600&q=80'
+  },
+  {
+    id: 'srv-tractor-60',
+    name: 'Kisan Agro Rentals — 60 HP 4WD Tractor',
+    hubBadge: 'SELF-DRIVE ELIGIBLE',
+    category: 'Tractors',
+    implements: ['Tractor Only', 'MB Plough / Disc Plough', 'Laser Land Leveler', 'Rotavator'],
+    district: 'Ludhiana',
+    distanceKm: 11,
+    baseRatePerAcre: 1200,
+    operatorChargePerSession: 550,
+    supportsSelfDrive: true,
+    fuelRatePerKm: 20,
+    subsidyDiscount: 200,
+    etaMinutes: 50,
+    jobsCompleted: 112,
+    rating: 4.7,
+    imageUrl: 'https://images.unsplash.com/photo-1586771107445-d3ca888129ff?auto=format&fit=crop&w=600&q=80'
+  },
+  {
+    id: 'srv-seeder-samrala',
+    name: 'Samrala FPO Super Seeder & Leveler Fleet',
+    hubBadge: 'FPO COOPERATIVE FLEET',
+    category: 'Land Prep & Ploughing',
+    implements: ['Super Seeder', 'Happy Seeder', 'Laser Land Leveler', 'MB Plough / Disc Plough'],
+    district: 'Ludhiana',
+    distanceKm: 9,
+    baseRatePerAcre: 1680,
+    operatorChargePerSession: 650,
+    supportsSelfDrive: false,
+    fuelRatePerKm: 18,
+    subsidyDiscount: 500,
+    etaMinutes: 40,
+    jobsCompleted: 196,
+    rating: 4.8,
+    imageUrl: 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=600&q=80'
+  },
+  {
+    id: 'srv-baler-khanna',
+    name: 'Malwa Straw Baler + Loader Unit',
+    hubBadge: 'CBG PARTNER BALER',
+    category: 'Harvesting & Residue Handling',
+    implements: ['Baler', 'Reaper', 'Combine Harvester'],
+    district: 'Ludhiana',
+    distanceKm: 13,
+    baseRatePerAcre: 1420,
+    operatorChargePerSession: 700,
+    supportsSelfDrive: false,
+    fuelRatePerKm: 24,
+    subsidyDiscount: 400,
+    etaMinutes: 55,
+    jobsCompleted: 89,
+    rating: 4.8,
+    imageUrl: 'https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=600&q=80'
+  },
+  {
+    id: 'srv-harvester-jagraon',
+    name: 'Gill Combine & Straw Reaper Services',
+    hubBadge: 'VERIFIED HARVESTER',
+    category: 'Harvesting & Residue Handling',
+    implements: ['Combine Harvester', 'Reaper', 'Baler'],
+    district: 'Ludhiana',
+    distanceKm: 18,
+    baseRatePerAcre: 1850,
+    operatorChargePerSession: 750,
+    supportsSelfDrive: false,
+    fuelRatePerKm: 25,
+    subsidyDiscount: 300,
+    etaMinutes: 65,
+    jobsCompleted: 134,
+    rating: 4.6,
+    imageUrl: 'https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=600&q=80'
+  },
+  {
+    id: 'srv-labour-gang',
+    name: 'Doaba Trained Field Crew (6-Worker Gang)',
+    hubBadge: 'CERTIFIED CREW GANG',
+    category: 'Farm Labour & Field Crews',
+    implements: ['Spraying & Bio-Decomposer', 'Harvesting Crew', 'Transplanting', 'Weeding', 'Straw Loading'],
+    district: 'Ludhiana',
+    distanceKm: 5,
+    baseRatePerAcre: 920,
+    operatorChargePerSession: 0,
+    supportsSelfDrive: false,
+    fuelRatePerKm: 15,
+    subsidyDiscount: 150,
+    etaMinutes: 30,
+    jobsCompleted: 215,
+    rating: 4.9,
+    imageUrl: 'https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&w=600&q=80'
+  },
+  {
+    id: 'srv-sprayer-crew',
+    name: 'GreenShield Boom Sprayer + 4-Worker Crew',
+    hubBadge: 'SPRAY & BIO-CREW',
+    category: 'Farm Labour & Field Crews',
+    implements: ['Spraying & Bio-Decomposer', 'Weeding', 'Straw Loading'],
+    district: 'Ludhiana',
+    distanceKm: 8,
+    baseRatePerAcre: 780,
+    operatorChargePerSession: 300,
+    supportsSelfDrive: true,
+    fuelRatePerKm: 16,
+    subsidyDiscount: 200,
+    etaMinutes: 35,
+    jobsCompleted: 97,
+    rating: 4.8,
+    imageUrl: 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=600&q=80'
+  }
+];

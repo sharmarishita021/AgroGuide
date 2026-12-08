@@ -781,3 +781,195 @@
   .pf-hero-actions { width: 100%; flex-wrap: wrap; }
   .simple-grid { grid-template-columns: 1fr; }
 }
+
+.pf-verify-strip {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.pf-verify-pill {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.pf-verify-pill.verified {
+  background: #e0f2fe;
+  color: #075985;
+  border: 1px solid #7dd3fc;
+}
+
+.pf-verify-pill.organic {
+  background: #dcfce7;
+  color: #14532d;
+  border: 1px solid #86efac;
+}
+
+.pf-status-select {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: #111827;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+/* Plot Switcher, Seller Trust KPIs, Schemes & Advisory Vault */
+.pf-hero-location {
+  color: #dcfce7;
+  font-size: 0.9rem;
+  margin: 4px 0 0;
+  font-weight: 600;
+}
+
+.pf-plot-switcher {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.pf-plot-pill {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1.5px solid #cbd5e1;
+  background: #f8fafc;
+  color: #1e293b;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pf-plot-pill.active {
+  background: #15803d;
+  border-color: #15803d;
+  color: #ffffff;
+}
+
+.pf-new-plot-form {
+  background: #f8fafc;
+  border: 1.5px solid #dceade;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.pf-trust-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.pf-trust-stat {
+  background: #f0fdf4;
+  border: 1.5px solid #bbf7d0;
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pf-trust-stat span {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #166534;
+}
+
+.pf-trust-stat strong {
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: #14532d;
+}
+
+.pf-scheme-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.pf-vault-search {
+  margin-bottom: 14px;
+}
+
+.pf-vault-note {
+  background: #f8fafc;
+  border: 1.5px solid #dceade;
+  border-left: 4px solid #15803d;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+}
+
+.pf-vault-note-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.pf-vault-note p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #334155;
+}
+
+@media (max-width: 768px) {
+  .pf-trust-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.pf-role-login-bar {
+  margin-bottom: 18px;
+}
+
+.pf-role-login-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #14532d;
+  margin-bottom: 8px;
+}
+
+.pf-role-login-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pf-auth-redirect-note {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fffbeb;
+  border: 1.5px solid #fde68a;
+  color: #92400e;
+  font-size: 0.86rem;
+  margin-bottom: 14px;
+}
+
+.pf-access-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: #fffbeb;
+  border: 2px solid #fde68a;
+  color: #78350f;
+}
+
+.pf-access-banner.granted {
+  background: #f0fdf4;
+  border-color: #86efac;
+  color: #14532d;
+}

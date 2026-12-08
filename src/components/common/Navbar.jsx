@@ -84,7 +84,7 @@ export default function Navbar({ onOpenConsultation }) {
             className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
             onClick={closeMenu}
           >
-            Farm Health &amp; Eco
+            Farm Health
           </NavLink>
 
           <NavLink
@@ -109,6 +109,22 @@ export default function Navbar({ onOpenConsultation }) {
             onClick={closeMenu}
           >
             Consultation
+          </NavLink>
+
+          <NavLink
+            to="/kisan-hub"
+            className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+            onClick={closeMenu}
+          >
+            Field Hub
+          </NavLink>
+
+          <NavLink
+            to="/services"
+            className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+            onClick={closeMenu}
+          >
+            Farm Services
           </NavLink>
 
           <NavLink

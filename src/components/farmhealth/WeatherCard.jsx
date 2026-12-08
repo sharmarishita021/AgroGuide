@@ -4,11 +4,20 @@ import { useWeather } from '../../hooks/useWeather';
 export default function WeatherCard({ district }) {
   const { data: weather, loading, error, refetch } = useWeather(district?.lat, district?.lon);
 
+  const getMoistureLabel = (val) => {
+    if (val === null || val === undefined) return 'Moderate';
+    if (val < 0.18) return 'Dry — Irrigate soon';
+    if (val <= 0.32) return 'Optimal root moisture';
+    return 'Saturated — Hold irrigation';
+  };
+
   return (
     <div className="weather-dashboard-card">
       <div className="weather-card-header">
         <div>
-          <span className="live-pill">LIVE AGRO-METEOROLOGY</span>
+          <span className="live-pill">
+            {weather?.isFallback ? 'CACHED TELEMETRY' : 'LIVE OPEN-METEO TELEMETRY'}
+          </span>
           <h3 className="weather-location-title">
             {district?.name}, {district?.stateName}
           </h3>
@@ -26,10 +35,10 @@ export default function WeatherCard({ district }) {
         </button>
       </div>
 
-      {loading && (
+      {loading && !weather && (
         <div className="weather-loading-state">
           <div className="spinner"></div>
-          <p>Connecting to Open-Meteo REST API for live weather telemetry...</p>
+          <p>Connecting to Open-Meteo REST API for weather &amp; soil telemetry...</p>
         </div>
       )}
 
@@ -43,6 +52,17 @@ export default function WeatherCard({ district }) {
 
       {weather && (
         <div className="weather-content-wrapper">
+          {/* Heat / Frost / Spray / Irrigation Advisories */}
+          {weather.alerts && weather.alerts.length > 0 && (
+            <div className="agro-alerts-strip">
+              {weather.alerts.map((al, i) => (
+                <div key={i} className={`agro-alert-pill alert-${al.level}`}>
+                  <strong>{al.title}:</strong> <span>{al.message}</span>
+                </div>
+              ))}
+            </div>
+          )}
+
           {/* Main Current Conditions Hero */}
           <div className="current-conditions-row">
             <div className="current-temp-block">
@@ -56,7 +76,7 @@ export default function WeatherCard({ district }) {
                   <span className="temp-unit">°C</span>
                 </div>
                 <div className="condition-status-text">
-                  {weather.current.label} • Heat Index Feels Like {weather.current.apparentTemperature}°C
+                  {weather.current.label} • Feels Like {weather.current.apparentTemperature}°C
                 </div>
               </div>
             </div>
@@ -68,7 +88,7 @@ export default function WeatherCard({ district }) {
                 <span className="metric-label">Relative Moisture</span>
                 <span className="metric-val">{weather.current.humidity}%</span>
                 <span className="metric-hint">
-                  {weather.current.humidity > 70 ? 'High fungal spore risk' : 'Optimal crop transpiration'}
+                  {weather.current.humidity > 70 ? 'High fungal spore risk' : 'Optimal transpiration'}
                 </span>
               </div>
 
@@ -77,29 +97,31 @@ export default function WeatherCard({ district }) {
                 <span className="metric-label">Surface Velocity</span>
                 <span className="metric-val">{weather.current.windSpeed} km/h</span>
                 <span className="metric-hint">
-                  {weather.current.windSpeed > 20 ? 'Avoid spray drifting' : 'Safe for foliar spray'}
+                  {weather.current.windSpeed > 18 ? 'Avoid spray drifting' : 'Safe for foliar spray'}
                 </span>
               </div>
 
               <div className="agro-metric-box">
-                <span className="metric-tag">RAINFALL</span>
-                <span className="metric-label">Precipitation Today</span>
-                <span className="metric-val">{weather.current.precipitation} mm</span>
-                <span className="metric-hint">Surface gauge count</span>
+                <span className="metric-tag">SOIL MOISTURE</span>
+                <span className="metric-label">Topsoil (0-1 cm)</span>
+                <span className="metric-val">{weather.current.soilMoisture} m³/m³</span>
+                <span className="metric-hint">{getMoistureLabel(weather.current.soilMoisture)}</span>
               </div>
 
               <div className="agro-metric-box">
-                <span className="metric-tag">SOIL &amp; RAIN</span>
-                <span className="metric-label">District Soil Class</span>
-                <span className="metric-val text-truncate">{district?.soilType}</span>
-                <span className="metric-hint">Avg Rain: {district?.avgAnnualRainfall}</span>
+                <span className="metric-tag">EVAPOTRANSPIRATION</span>
+                <span className="metric-label">Crop Water Loss (ET₀)</span>
+                <span className="metric-val">{weather.current.et0} mm/day</span>
+                <span className="metric-hint">
+                  {weather.current.et0 >= 4.5 ? 'High water demand' : 'Moderate water loss'}
+                </span>
               </div>
             </div>
           </div>
 
           {/* 5-Day Agricultural Weather Outlook */}
           <div className="forecast-section">
-            <h4 className="forecast-title">5-Day Regional Krishi Outlook</h4>
+            <h4 className="forecast-title">5-Day Rainfall Probability &amp; Irrigation Outlook</h4>
             <div className="forecast-cards-grid">
               {weather.daily.map((day, idx) => (
                 <div key={idx} className="forecast-day-card">
@@ -110,7 +132,10 @@ export default function WeatherCard({ district }) {
                     <span className="temp-divider">/</span>
                     <span className="min-temp">{day.minTemp}°C</span>
                   </div>
-                  <span className="forecast-rain">Rain: {day.rainSum} mm</span>
+                  <span className="forecast-rain">
+                    Rain: {day.rainSum} mm ({day.rainProb ?? 0}%)
+                  </span>
+                  <span className="forecast-et">ET₀: {day.et0 ?? 4.0} mm</span>
                 </div>
               ))}
             </div>

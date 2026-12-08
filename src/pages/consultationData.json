@@ -25,6 +25,45 @@
     "Medium Priority (24–48 hrs)",
     "High / Pest Outbreak (<12 hrs)"
   ],
+  "growthStages": [
+    "Sowing / Emergence",
+    "Vegetative",
+    "Flowering / Heading",
+    "Grain Filling / Harvest"
+  ],
+  "symptomOptions": [
+    "Leaf Yellowing",
+    "Wilting / Lodging",
+    "Pest / Spot Lesions",
+    "Soil Salinity / Stubble Residue",
+    "Root / Collar Rot"
+  ],
+  "advisoryTiers": [
+    {
+      "id": "tier-triage",
+      "name": "Quick Crop-Issue Triage",
+      "price": "Free (Kisan Priority)",
+      "turnaround": "< 12 Hours",
+      "specialty": "Pest & Insect Diagnostics",
+      "description": "Fast screening of leaf yellowing, pest attacks, or sudden wilt with immediate organic/chemical rescue steps."
+    },
+    {
+      "id": "tier-npk",
+      "name": "Soil NPK + Fertilizer Scheduling",
+      "price": "₹199 / Report",
+      "turnaround": "24–48 Hours",
+      "specialty": "Soil Health & Split Nitrogen Dosage",
+      "description": "Calibrated basal and top-dressing N-P-K + micronutrient schedule tailored to your acreage and Soil Health Card."
+    },
+    {
+      "id": "tier-season",
+      "name": "Seasonal Crop Planning",
+      "price": "₹499 / Season",
+      "turnaround": "48–72 Hours",
+      "specialty": "Precision Irrigation & Water Management",
+      "description": "End-to-end Kharif/Rabi cultivar selection, drip irrigation calendar, and harvest storage timing for better mandi returns."
+    }
+  ],
   "defaultConsultants": [
     {
       "id": "consultant-ramesh-302",
@@ -129,7 +168,7 @@
       "state": "Rajasthan",
       "district": "Bikaner",
       "avatarInitials": "VS",
-      "image": "https://images.unsplash.com/photo-1592878904946-b3cd8ae243d0?auto=format&fit=crop&w=600&q=80",
+      "image": "https://media.istockphoto.com/id/2230336114/photo/close-up-of-farm-worker-using-touchpad-during-inspection-of-soybean-crops-in-the-field.jpg?s=612x612&w=0&k=20&c=WttS1kMZD0zOlAYzsnUlWHfxEPpZgqyW22-h-rl7KQM=",
       "qualifications": "M.Tech Water Resource Engineering (IIT Kharagpur), B.Tech Agri Eng",
       "experience": "16+ Years PM-KUSUM Solar Pumping & Gravity Drip Automation",
       "specialties": [

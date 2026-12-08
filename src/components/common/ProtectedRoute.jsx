@@ -9,7 +9,8 @@ export default function ProtectedRoute({ children, role, redirectTo = '/profile'
     return <Navigate to={redirectTo} replace />;
   }
 
-  if (role && currentUser.role !== role) {
+  const hasRole = currentUser.roles?.includes(role) || currentUser.role === role;
+  if (role && !hasRole) {
     return <Navigate to={redirectTo} replace />;
   }
 

@@ -3,6 +3,7 @@ import '../css_pages/FarmHealth.css';
 import { DISTRICTS_DATA } from '../data/localitiesData';
 import { IMAGES } from '../data/imagesData';
 import LocalitySelector from '../components/farmhealth/LocalitySelector';
+import WeatherCard from '../components/farmhealth/WeatherCard';
 import RegionalConditions from '../components/farmhealth/RegionalConditions';
 import CropsAdvice from '../components/farmhealth/CropsAdvice';
 import VulnerabilitiesCard from '../components/farmhealth/VulnerabilitiesCard';
@@ -96,6 +97,10 @@ export default function FarmHealth({ onOpenConsultation }) {
               selectedDistrict={selectedDistrict}
               onSelectDistrict={(dist) => setSelectedDistrict(dist)}
             />
+          </section>
+
+          <section className="weather-live-section">
+            <WeatherCard district={selectedDistrict} />
           </section>
 
           <section className="regional-conditions-section">

@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import './Schemes.css';
+import { useMarketplace } from '../context/MarketplaceContext';
+import { useToast } from '../context/ToastContext';
 
-// List of states for the dropdown
 const states = [
   'All',
   'Punjab',
@@ -16,6 +17,8 @@ const states = [
 ];
 
 function Schemes() {
+  const { savedSchemes, toggleSaveScheme } = useMarketplace();
+  const { showToast } = useToast();
   const [schemes, setSchemes] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -40,7 +43,6 @@ function Schemes() {
       });
   }, []);
 
-  // Filter schemes based on state, income, and search
   const filteredSchemes = schemes.filter((scheme) => {
     // 1. Filter by State
     const matchState =
@@ -57,7 +59,6 @@ function Schemes() {
       }
     }
 
-    // 3. Filter by Live Search Keyword
     const searchLower = search.toLowerCase();
     const nameMatch = scheme.name.toLowerCase().includes(searchLower);
     const categoryMatch = scheme.category.toLowerCase().includes(searchLower);
@@ -72,14 +73,13 @@ function Schemes() {
 
   return (
     <div className="app-container">
-      {/* Header */}
       <div className="header">
-        <span className="portal-badge">🌾 Kisan Agriculture Portal</span>
+        <span className="portal-badge">KISAN AGRICULTURE PORTAL</span>
         <h1>Find Government Schemes</h1>
-        <p>Check your eligibility by entering your state and household income.</p>
+        <p>Check your eligibility by entering your state and household income, or bookmark schemes to track readiness in your Profile.</p>
       </div>
 
-      {/* Step 1: State and Income Inputs */}
+     
       <div className="filter-box">
         <h3>Step 1: Enter Your Details</h3>
         <div className="input-row">
@@ -98,7 +98,6 @@ function Schemes() {
             </select>
           </div>
 
-          {/* Income Input */}
           <div className="form-group">
             <label>Annual Family Income (₹)</label>
             <input
@@ -110,7 +109,6 @@ function Schemes() {
           </div>
         </div>
 
-        {/* Quick Income Buttons */}
         <div className="preset-buttons">
           <span>Quick Select:</span>
           <button type="button" onClick={() => setIncome('150000')}>₹1.5 Lakh</button>
@@ -121,7 +119,6 @@ function Schemes() {
         </div>
       </div>
 
-      {/* Step 2: Live Search Input */}
       <div className="search-box">
         <label>Search Schemes Directly</label>
         <div className="search-input-wrapper">
@@ -133,13 +130,12 @@ function Schemes() {
           />
           {search && (
             <button className="clear-btn" onClick={() => setSearch('')}>
-              ✕
+              Clear
             </button>
           )}
         </div>
       </div>
 
-      {/* Results Counter */}
       <div className="results-info">
         <p>
           Found <strong>{filteredSchemes.length}</strong> matching scheme
@@ -162,7 +158,6 @@ function Schemes() {
         )}
       </div>
 
-      {/* Schemes Cards Grid */}
       {loading ? (
         <div className="loading-state">
           <p>Loading schemes from API...</p>
@@ -182,33 +177,42 @@ function Schemes() {
                 </span>
               </div>
 
-              {/* Title */}
               <h2>{scheme.name}</h2>
 
-              {/* Benefit */}
               <div className="benefit-box">
-                <strong>🎁 Benefit:</strong> {scheme.benefit}
+                <strong>Benefit:</strong> {scheme.benefit}
               </div>
 
-              {/* Description */}
               <p className="description">{scheme.description}</p>
 
-              {/* Eligibility */}
               <div className="eligibility-box">
                 <span className="eligibility-title">Who is Eligible:</span>
                 <p>{scheme.eligibility}</p>
               </div>
 
-              {/* Link */}
-              <div className="card-bottom">
+              <div className="card-bottom" style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                 <a
                   href={scheme.link}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="apply-button"
                 >
-                  View Details & Apply →
+                  View Details &amp; Apply
                 </a>
+                <button
+                  type="button"
+                  className="reset-btn"
+                  onClick={() => {
+                    toggleSaveScheme(scheme.id);
+                    const isNowSaved = !savedSchemes.includes(scheme.id);
+                    showToast(
+                      isNowSaved ? `Bookmarked "${scheme.name}" to your Profile tracker.` : `Removed "${scheme.name}" from saved schemes.`,
+                      'info'
+                    );
+                  }}
+                >
+                  {savedSchemes.includes(scheme.id) ? 'Saved in Profile' : 'Save to Profile'}
+                </button>
               </div>
             </div>
           ))}

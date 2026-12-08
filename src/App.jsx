@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { ToastProvider } from './context/ToastContext';
 import { AuthProvider } from './context/AuthContext';
@@ -12,14 +12,16 @@ import FormValidationTopicModal from './components/common/FormValidationTopicMod
 import ExpertConsultationModal from './components/common/ExpertConsultationModal';
 
 import Home from './pages/Home';
-import FarmHealth from './pages/FarmHealth';
-import Schemes from './pages/Schemes';
-import GoGreen from './pages/GoGreen';
-import Marketplace from './pages/Marketplace';
-import Profile from './pages/Profile';
-import Consultation from './pages/Consultation';
-import About from './pages/About';
-import NotFound from './pages/NotFound';
+const FarmHealth = lazy(() => import('./pages/FarmHealth'));
+const Schemes = lazy(() => import('./pages/Schemes'));
+const GoGreen = lazy(() => import('./pages/GoGreen'));
+const Marketplace = lazy(() => import('./pages/Marketplace'));
+const Profile = lazy(() => import('./pages/Profile'));
+const Consultation = lazy(() => import('./pages/Consultation'));
+const KisanHub = lazy(() => import('./pages/KisanHub'));
+const FarmServices = lazy(() => import('./pages/FarmServices'));
+const About = lazy(() => import('./pages/About'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 
 export default function App() {
   const [isGlobalSellerAuthOpen, setIsGlobalSellerAuthOpen] = useState(false);
@@ -40,6 +42,7 @@ export default function App() {
 
               {/* Main Routing View */}
               <div className="main-content-area">
+                <Suspense fallback={<div className="container" style={{ padding: '48px 20px', textAlign: 'center' }}>Loading AgroGuide module...</div>}>
                 <Routes>
                   <Route
                     path="/"
@@ -80,6 +83,19 @@ export default function App() {
                       </ProtectedRoute>
                     }
                   />
+                  <Route path="/kisan-hub" element={<KisanHub />} />
+                  <Route path="/services" element={<FarmServices />} />
+                  <Route
+                    path="/services/provider"
+                    element={
+                      <ProtectedRoute
+                        role="service_provider"
+                        redirectTo="/profile?role=service_provider&redirect=%2Fservices%2Fprovider"
+                      >
+                        <FarmServices providerView />
+                      </ProtectedRoute>
+                    }
+                  />
                   <Route path="/profile" element={<Profile />} />
                   <Route
                     path="/about"
@@ -92,6 +108,7 @@ export default function App() {
                   />
                   <Route path="*" element={<NotFound />} />
                 </Routes>
+                </Suspense>
               </div>
 
               {/* Global Footer */}
