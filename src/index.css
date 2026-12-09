@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    AGROGUIDE GLOBAL STYLES (Pure CSS3 - Simple, Clean & Responsive)
    Syllabus Alignment: Box Model, Flexbox, CSS Grid, Responsive Design
    ========================================================================== */
@@ -8182,3 +8182,87 @@ p {
   .pf-hero-name { font-size: 1.3rem; }
   .edit-photo-row { flex-direction: column; align-items: flex-start; }
 }
+
+
+
+/* AgroGuide About page PE-III enhancements */
+.about-stats-section,
+.about-feedback-section { margin: 2.5rem 0; }
+.about-section-heading { margin-bottom: 1.25rem; }
+.about-stats-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.about-stat-card {
+  padding: 1.35rem; border: 1px solid #dce8dc; border-radius: 16px;
+  background: linear-gradient(145deg, #ffffff, #f3f8f1); text-align: center;
+  box-shadow: 0 8px 24px rgba(30, 70, 35, .06);
+}
+.about-stat-card strong { display: block; color: #26733c; font-size: 2.2rem; line-height: 1.2; }
+.about-stat-card h4 { margin: .5rem 0 .25rem; }
+.about-stat-card p, .about-result-count, .about-local-data-note { color: #647267; font-size: .88rem; margin-bottom: 0; }
+.about-faq-tools { margin: 1.25rem 0; }
+.about-search-label { display: block; font-weight: 650; margin-bottom: .45rem; }
+.about-filter-row { display: flex; flex-wrap: wrap; gap: .55rem; margin: .85rem 0 .5rem; }
+.about-filter-chip {
+  border: 1px solid #cbdcc9; border-radius: 999px; padding: .48rem .85rem;
+  color: #31583a; background: #fff; cursor: pointer; font: inherit;
+}
+.about-filter-chip.active { background: #26733c; border-color: #26733c; color: #fff; }
+.about-faq-category { display: block; color: #36804a; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; margin-bottom: .25rem; }
+.about-empty-state { padding: 1.5rem; border: 1px dashed #b9cbb8; border-radius: 14px; text-align: center; background: #f8fbf7; }
+.about-empty-state p { color: #647267; }
+.about-draft-note { padding: .65rem .85rem; border-radius: 8px; background: #eef7e9; color: #315f36; font-size: .9rem; }
+.about-character-count { display: block; text-align: right; color: #718071; font-size: .78rem; margin-top: .25rem; }
+.about-feedback-layout { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 1.25rem; align-items: start; }
+.about-feedback-form, .about-feedback-list {
+  padding: 1.25rem; border: 1px solid #dce8dc; border-radius: 16px; background: #fff;
+}
+.about-star-picker { display: flex; gap: .35rem; margin: .3rem 0 1rem; }
+.about-star-picker button { border: 0; background: transparent; color: #c8d0c5; font-size: 2rem; cursor: pointer; padding: 0 .12rem; }
+.about-star-picker button.selected { color: #e3a51b; }
+.about-feedback-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin: .8rem 0; }
+.about-feedback-list h4 { margin-top: 0; }
+.about-feedback-item { border-top: 1px solid #e8eee6; padding: .9rem 0; }
+.about-feedback-item-top { display: flex; justify-content: space-between; gap: .75rem; align-items: center; }
+.about-feedback-stars { color: #e3a51b; letter-spacing: .08em; }
+.about-feedback-item time { color: #718071; font-size: .78rem; }
+.about-feedback-item p { margin: .45rem 0; overflow-wrap: anywhere; }
+.about-feedback-item-actions { display: flex; gap: .8rem; }
+.about-feedback-item-actions button { border: 0; padding: 0; background: none; color: #26733c; font-weight: 650; cursor: pointer; }
+.about-feedback-item-actions button:last-child { color: #b33b32; }
+@media (max-width: 760px) {
+  .about-stats-grid { grid-template-columns: 1fr; }
+  .about-feedback-layout { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .about-stat-card { animation: about-card-enter .45s ease both; }
+  @keyframes about-card-enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+}
+
+/* About page: weather API, FAQ voting, feedback analytics and language control */
+.about-language-bar { display:flex; justify-content:flex-end; align-items:center; gap:.75rem; margin:1rem 0; color:#526454; font-weight:650; }
+.about-language-toggle { border:1px solid #26733c; border-radius:999px; padding:.45rem 1rem; background:#26733c; color:#fff; font-weight:700; cursor:pointer; }
+.about-weather-section, .about-feedback-analytics { margin:2.5rem 0; padding:1.5rem; border:1px solid #dce8dc; border-radius:18px; background:linear-gradient(145deg,#fff,#f5faf3); }
+.about-weather-search { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.65rem 1rem; align-items:end; max-width:680px; }
+.about-weather-search label { grid-column:1/-1; margin-bottom:-.45rem; }
+.about-weather-search button { min-height:44px; }
+.about-weather-status { margin:1rem 0; color:#26733c; font-weight:650; }
+.about-weather-error { margin-top:1rem; padding:1rem; border:1px solid #f0c6bf; border-radius:12px; background:#fff5f3; color:#943c31; }
+.about-weather-error p { margin-bottom:.7rem; }
+.about-weather-result { display:flex; justify-content:space-between; align-items:center; gap:1.5rem; flex-wrap:wrap; margin-top:1.25rem; padding:1.25rem; border-radius:14px; background:#eaf5e8; }
+.about-weather-result > div:first-child { display:grid; gap:.2rem; }
+.about-weather-place { color:#46634a; font-weight:700; }
+.about-weather-temp { color:#216b36; font-size:2.6rem; line-height:1.1; }
+.about-weather-metrics { display:flex; flex-wrap:wrap; gap:1rem; }
+.about-weather-metrics span { display:grid; gap:.25rem; padding:.7rem .9rem; border-radius:10px; background:#fff; color:#5d6b5e; font-size:.85rem; }
+.about-weather-metrics strong { color:#243c29; font-size:1.05rem; }
+.about-faq-vote { display:flex; align-items:center; flex-wrap:wrap; gap:.55rem; margin-top:1rem; padding-top:.8rem; border-top:1px solid #e4ece2; }
+.about-faq-vote button { border:1px solid #b9d2b8; border-radius:999px; background:#f5faf3; color:#286b38; padding:.3rem .8rem; cursor:pointer; }
+.about-faq-vote small { color:#687568; margin-left:auto; }
+.about-feedback-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+.about-feedback-metrics article { display:grid; gap:.35rem; padding:1rem; border-radius:12px; background:#fff; border:1px solid #e0eadf; }
+.about-feedback-metrics strong { color:#26733c; font-size:1.8rem; }
+.about-feedback-metrics span { color:#647267; font-size:.88rem; }
+.about-rating-distribution { max-width:620px; margin-top:1.2rem; display:grid; gap:.55rem; }
+.about-rating-row { display:grid; grid-template-columns:55px 1fr 28px; gap:.7rem; align-items:center; color:#536454; font-size:.85rem; }
+.about-rating-track { height:9px; border-radius:99px; overflow:hidden; background:#e5ece3; }
+.about-rating-track span { display:block; height:100%; border-radius:99px; background:#e3a51b; }
+@media(max-width:650px) { .about-weather-search { grid-template-columns:1fr; } .about-weather-search label { grid-column:auto; } .about-feedback-metrics { grid-template-columns:1fr; } .about-faq-vote small { width:100%; margin-left:0; } }
