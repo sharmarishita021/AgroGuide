@@ -310,15 +310,7 @@ export default function About({ onOpenConsultation, onOpenValidationTopic }) {
           </p>
 
           <div className="about-header-buttons">
-            {onOpenValidationTopic && (
-              <button
-                type="button"
-                className="btn-primary"
-                onClick={onOpenValidationTopic}
-              >
-                Review Form Validation &amp; Modal Architecture
-              </button>
-            )}
+            
             {onOpenConsultation && (
               <button
                 type="button"
@@ -354,7 +346,7 @@ export default function About({ onOpenConsultation, onOpenValidationTopic }) {
         {weatherData && !weatherLoading && <div className="about-weather-result">
           <div><span className="about-weather-place">{weatherData.place.name}, {weatherData.place.country}</span><strong className="about-weather-temp">{Math.round(weatherData.current.temperature_2m)}°C</strong><span>{weatherData.current.relative_humidity_2m}% humidity</span></div>
           <div className="about-weather-metrics"><span>Feels like <strong>{Math.round(weatherData.current.apparent_temperature)}°C</strong></span><span>Wind <strong>{weatherData.current.wind_speed_10m} km/h</strong></span><span>Precipitation <strong>{weatherData.current.precipitation} mm</strong></span></div>
-          <p className="about-local-data-note">Live data from Open-Meteo. Location is resolved using its Geocoding API.</p>
+        {/* GEOCODINGAPI */}
         </div>}
       </section>
 
@@ -403,30 +395,7 @@ export default function About({ onOpenConsultation, onOpenValidationTopic }) {
         </div>
       </section>
 
-      {/* Form Validation & Modals Showcase Banner */}
-      <section className="validation-spotlight-section">
-        <div className="validation-spotlight-card">
-          <div className="spotlight-left">
-            <span className="spotlight-pill">CURRICULUM TOPIC HIGHLIGHT</span>
-            <h3>Form Validation Strategies &amp; Accessible Modal Architecture</h3>
-            <p>
-              Explore how controlled inputs, regular expressions, dirty/touched state tracking, focus traps,
-              and non-blocking dialogs are structured across every user interface in AgroGuide.
-            </p>
-          </div>
-          <div className="spotlight-right">
-            {onOpenValidationTopic && (
-              <button
-                type="button"
-                className="btn-primary"
-                onClick={onOpenValidationTopic}
-              >
-                Open Form Validation Topic Modal
-              </button>
-            )}
-          </div>
-        </div>
-      </section>
+      
 
      
 
@@ -654,7 +623,7 @@ export default function About({ onOpenConsultation, onOpenValidationTopic }) {
           <article><strong>{feedbackAnalytics.fiveStar}</strong><span>{t.fiveStar}</span></article>
         </div>
         <div className="about-rating-distribution">{feedbackAnalytics.distribution.map((row) => <div className="about-rating-row" key={row.stars}><span>{row.stars} ★</span><div className="about-rating-track"><span style={{ width: `${feedbackAnalytics.total ? row.count / feedbackAnalytics.total * 100 : 0}%` }} /></div><strong>{row.count}</strong></div>)}</div>
-        <p className="about-local-data-note">Analytics use feedback saved in this browser only; they are not global user statistics.</p>
+        {/*Analytics use feedback saved in this browser only; they are not global user statistics*/}
       </section>
 
       {/* Feedback CRUD: create, read, update and delete browser-local entries. */}
@@ -663,7 +632,7 @@ export default function About({ onOpenConsultation, onOpenValidationTopic }) {
           <span className="section-category-badge">YOUR VOICE MATTERS</span>
           <div>
             <h3 className="section-heading">Rate Your AgroGuide Experience</h3>
-            <p className="section-sub">Leave feedback and manage the entries saved in this browser.</p>
+            { /*Leave feedback and manage the entries saved in this browser.*/}
           </div>
         </div>
 
@@ -708,7 +677,7 @@ export default function About({ onOpenConsultation, onOpenValidationTopic }) {
                 </button>
               )}
             </div>
-            <p className="about-local-data-note">Feedback is stored in this browser's localStorage. It is not uploaded to a server.</p>
+            {/*Feedback is stored in this browser's localStorage. It is not uploaded to a serveR*/}
           </form>
 
           <div className="about-feedback-list">
