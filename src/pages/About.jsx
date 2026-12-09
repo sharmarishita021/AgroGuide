@@ -179,12 +179,9 @@ export default function About({ onOpenConsultation, onOpenValidationTopic }) {
       <section className="validation-spotlight-section">
         <div className="validation-spotlight-card">
           <div className="spotlight-left">
-            <span className="spotlight-pill">CURRICULUM TOPIC HIGHLIGHT</span>
-            <h3>Form Validation Strategies &amp; Accessible Modal Architecture</h3>
-            <p>
-              Explore how controlled inputs, regular expressions, dirty/touched state tracking, focus traps,
-              and non-blocking dialogs are structured across every user interface in AgroGuide.
-            </p>
+            <span className="spotlight-pill">DETAILS</span>
+            
+            
           </div>
           <div className="spotlight-right">
             {onOpenValidationTopic && (
