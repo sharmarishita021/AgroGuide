@@ -1,5 +1,39 @@
 {
   "heroBg": "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1400&q=80",
+  "defaultZone": {
+    "district": "Patiala",
+    "state": "Punjab",
+    "irrigation": "Solar Tubewell & Minor Canal Distributary",
+    "crops": "Rabi"
+  },
+  "roleFields": {
+    "kisan": [
+      ["landArea", "Acres *", "number"],
+      ["primaryCrops", "Primary Crops *"],
+      ["irrigationSource", "Irrigation"]
+    ],
+    "seller": [
+      ["businessName", "Business Name *"],
+      ["category", "Category *"],
+      ["pickupAddress", "Pickup Address *"],
+      ["licenseGstId", "License / GST ID *"]
+    ],
+    "consultant": [
+      ["designation", "Designation *"],
+      ["institution", "Institution *"],
+      ["specializations", "Specialties *"]
+    ],
+    "service_provider": [
+      ["hubName", "Hub Name *"],
+      ["fleetCategory", "Category *"],
+      ["chcLicenseId", "Reg ID *"]
+    ],
+    "residue_buyer": [
+      ["facilityName", "Facility Name *"],
+      ["buyerCategory", "Category *"],
+      ["facilityCode", "Code *"]
+    ]
+  },
   "initialDemoUsers": [
     {
       "id": "user-basic-101",
