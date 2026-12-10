@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import '../css_pages/FarmHealth.css';
 import { DISTRICTS_DATA } from '../data/localitiesData';
@@ -10,11 +11,19 @@ import VulnerabilitiesCard from '../components/farmhealth/VulnerabilitiesCard';
 import DiagnosticSection from '../components/farmhealth/DiagnosticSection';
 import GreenPledgeModal from '../components/gogreen/GreenPledgeModal';
 import SustainableMethods from '../components/farmhealth/SustainableMethods';
+import { useWeather } from '../hooks/useWeather';
 
 export default function FarmHealth({ onOpenConsultation }) {
   const [selectedDistrict, setSelectedDistrict] = useState(DISTRICTS_DATA[0]);
   const [activeTab, setActiveTab] = useState('climate-crops');
   const [isPledgeModalOpen, setIsPledgeModalOpen] = useState(false);
+
+  const {
+    data: weatherData,
+    loading: weatherLoading,
+    error: weatherError,
+    refetch
+  } = useWeather(selectedDistrict?.lat, selectedDistrict?.lon);
 
   return (
     <div className="farm-health-page container">
@@ -100,7 +109,13 @@ export default function FarmHealth({ onOpenConsultation }) {
           </section>
 
           <section className="weather-live-section">
-            <WeatherCard district={selectedDistrict} />
+            <WeatherCard
+              district={selectedDistrict}
+              weather={weatherData}
+              loading={weatherLoading}
+              error={weatherError}
+              refetch={refetch}
+            />
           </section>
 
           <section className="regional-conditions-section">
@@ -108,7 +123,12 @@ export default function FarmHealth({ onOpenConsultation }) {
           </section>
 
           <section className="crops-section">
-            <CropsAdvice district={selectedDistrict} />
+            <CropsAdvice
+              district={selectedDistrict}
+              weather={weatherData}
+              weatherLoading={weatherLoading}
+              weatherError={weatherError}
+            />
           </section>
 
           <section className="vulnerabilities-section">
