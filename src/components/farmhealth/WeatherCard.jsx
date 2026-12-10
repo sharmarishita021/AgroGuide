@@ -1,9 +1,12 @@
 import React from 'react';
-import { useWeather } from '../../hooks/useWeather';
 
-export default function WeatherCard({ district }) {
-  const { data: weather, loading, error, refetch } = useWeather(district?.lat, district?.lon);
-
+export default function WeatherCard({
+  district,
+  weather,
+  loading,
+  error,
+  refetch
+}) {
   const getMoistureLabel = (val) => {
     if (val === null || val === undefined) return 'Moderate';
     if (val < 0.18) return 'Dry — Irrigate soon';
