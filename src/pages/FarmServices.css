@@ -1,0 +1,477 @@
+.farm-services-page {
+  padding: 28px 0 64px;
+}
+
+.fs-hero {
+  background: linear-gradient(135deg, #062817 0%, #14532d 55%, #15803d 100%);
+  color: #ffffff;
+  border-radius: 20px;
+  padding: 36px 32px;
+  margin-bottom: 24px;
+  box-shadow: 0 12px 28px rgba(6, 40, 23, 0.16);
+}
+
+.fs-eyebrow {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #dcfce7;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+}
+
+.fs-hero h1 {
+  color: #ffffff;
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  font-weight: 900;
+  margin: 0 0 10px;
+}
+
+.fs-hero p {
+  color: #dcfce7;
+  max-width: 780px;
+  margin: 0;
+  font-size: 0.98rem;
+}
+
+.fs-prefill-banner {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  font-size: 0.88rem;
+}
+
+.fs-hero-tabs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.fs-hero-tab {
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.fs-hero-tab.active {
+  background: #ffffff;
+  color: #14532d;
+  border-color: #ffffff;
+}
+
+.fs-controls-card {
+  background: #ffffff;
+  border: 2px solid #dceade;
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 26px;
+}
+
+.fs-category-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.fs-cat-btn {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1.5px solid #cbd5e1;
+  background: #f8fafc;
+  color: #1e293b;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.fs-cat-btn.active {
+  background: #15803d;
+  border-color: #15803d;
+  color: #ffffff;
+}
+
+.fs-session-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  align-items: end;
+}
+
+.fs-session-grid label,
+.fs-driver-label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #14532d;
+}
+
+.fs-session-grid input,
+.fs-session-grid select {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 0.88rem;
+}
+
+.fs-driver-toggle-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fs-driver-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  background: #f1f5f9;
+  padding: 4px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+}
+
+.fs-driver-switch button {
+  padding: 7px 6px;
+  border-radius: 6px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+.fs-driver-switch button.active {
+  background: #15803d;
+  color: #ffffff;
+}
+
+.fs-results-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.fs-results-head h2 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #14532d;
+  margin: 0;
+}
+
+.fs-results-head span {
+  font-size: 0.84rem;
+  color: #475569;
+}
+
+.fs-providers-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+
+.fs-provider-card {
+  background: #ffffff;
+  border: 2px solid #dceade;
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fs-provider-card.best {
+  border-color: #15803d;
+  box-shadow: 0 8px 24px rgba(21, 128, 61, 0.12);
+}
+
+.fs-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.fs-rank-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.fs-rank-badge.best {
+  background: #dcfce7;
+  color: #14532d;
+  border: 1px solid #86efac;
+}
+
+.fs-rating-text {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+.fs-provider-card h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.fs-card-meta {
+  margin: 0;
+  font-size: 0.84rem;
+  color: #475569;
+}
+
+.fs-impl-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.fs-impl-pill {
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.fs-price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.fs-total-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #475569;
+}
+
+.fs-total-price {
+  display: block;
+  font-size: 1.45rem;
+  font-weight: 900;
+  color: #15803d;
+}
+
+.fs-slot-note {
+  display: block;
+  font-size: 0.76rem;
+  color: #64748b;
+}
+
+.fs-breakdown-box {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.84rem;
+}
+
+.fs-breakdown-box > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fs-breakdown-box > div.discount {
+  color: #15803d;
+}
+
+.fs-breakdown-box > div.total {
+  padding-top: 6px;
+  border-top: 1px solid #cbd5e1;
+  font-size: 0.94rem;
+}
+
+.fs-card-actions {
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.fs-card-actions .btn-primary {
+  width: 100%;
+}
+
+.fs-bookings-section {
+  margin-top: 32px;
+  background: #ffffff;
+  border: 2px solid #dceade;
+  border-radius: 16px;
+  padding: 22px;
+}
+
+.fs-bookings-section h2 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #14532d;
+  margin: 0 0 14px;
+}
+
+.fs-bookings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fs-booking-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #dceade;
+  background: #f8fafc;
+}
+
+.fs-booking-meta {
+  display: block;
+  font-size: 0.82rem;
+  color: #475569;
+}
+
+.fs-booking-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fs-status-pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #14532d;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.fs-empty-card {
+  background: #ffffff;
+  border: 1.5px dashed #cbd5e1;
+  border-radius: 14px;
+  padding: 36px 20px;
+  text-align: center;
+}
+
+.fs-card-media-row {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.fs-card-thumb {
+  width: 78px;
+  height: 78px;
+  border-radius: 12px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1.5px solid #dceade;
+}
+
+.fs-card-head-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fs-session-rates-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding: 10px;
+  border-radius: 10px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+}
+
+.fs-session-rates-strip span {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #166534;
+  text-transform: uppercase;
+}
+
+.fs-session-rates-strip strong {
+  font-size: 0.86rem;
+  color: #14532d;
+}
+
+.fs-dir-footer-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+  color: #475569;
+  padding-top: 6px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.fs-onboard-card {
+  background: #ffffff;
+  border: 2px solid #dceade;
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.fs-onboard-form {
+  margin-top: 16px;
+}
+
+@media (max-width: 768px) {
+  .fs-session-rates-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  .fs-session-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .fs-session-grid,
+  .fs-providers-grid {
+    grid-template-columns: 1fr;
+  }
+}

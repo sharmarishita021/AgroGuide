@@ -1,0 +1,119 @@
+{
+  "lastUpdated": "2026-12-09",
+  "unit": "kg",
+  "source": "AgroGuide APMC Mandi Wholesale Price Index",
+  "crops": [
+    {
+      "id": "crop-tomatoes",
+      "name": "Tomatoes",
+      "category": "Vegetables",
+      "farmerPricePerKg": 35,
+      "mandiAvgPricePerKg": 44,
+      "mandis": [
+        { "mandi": "Nashik APMC", "price": 38 },
+        { "mandi": "Pune APMC", "price": 43 },
+        { "mandi": "Mumbai Vashi", "price": 52 },
+        { "mandi": "Delhi Azadpur", "price": 48 },
+        { "mandi": "Indore Mandi", "price": 39 }
+      ]
+    },
+    {
+      "id": "crop-wheat",
+      "name": "Wheat",
+      "category": "Grains",
+      "farmerPricePerKg": 24,
+      "mandiAvgPricePerKg": 29,
+      "mandis": [
+        { "mandi": "Ludhiana Mandi", "price": 26 },
+        { "mandi": "Indore Mandi", "price": 28 },
+        { "mandi": "Jaipur Mandi", "price": 30 },
+        { "mandi": "Delhi Azadpur", "price": 32 },
+        { "mandi": "Nagpur APMC", "price": 29 }
+      ]
+    },
+    {
+      "id": "crop-onions",
+      "name": "Onions",
+      "category": "Vegetables",
+      "farmerPricePerKg": 28,
+      "mandiAvgPricePerKg": 36,
+      "mandis": [
+        { "mandi": "Lasalgaon Nashik", "price": 31 },
+        { "mandi": "Pune APMC", "price": 34 },
+        { "mandi": "Mumbai Vashi", "price": 41 },
+        { "mandi": "Delhi Azadpur", "price": 39 },
+        { "mandi": "Indore Mandi", "price": 35 }
+      ]
+    },
+    {
+      "id": "crop-potatoes",
+      "name": "Potatoes",
+      "category": "Vegetables",
+      "farmerPricePerKg": 22,
+      "mandiAvgPricePerKg": 28,
+      "mandis": [
+        { "mandi": "Agra Mandi", "price": 24 },
+        { "mandi": "Indore Mandi", "price": 26 },
+        { "mandi": "Pune APMC", "price": 30 },
+        { "mandi": "Mumbai Vashi", "price": 32 },
+        { "mandi": "Delhi Azadpur", "price": 28 }
+      ]
+    },
+    {
+      "id": "crop-mangoes",
+      "name": "Mangoes",
+      "category": "Fruits",
+      "farmerPricePerKg": 72,
+      "mandiAvgPricePerKg": 95,
+      "mandis": [
+        { "mandi": "Ratnagiri Mandi", "price": 78 },
+        { "mandi": "Pune APMC", "price": 92 },
+        { "mandi": "Mumbai Vashi", "price": 105 },
+        { "mandi": "Delhi Azadpur", "price": 110 },
+        { "mandi": "Nagpur APMC", "price": 90 }
+      ]
+    },
+    {
+      "id": "crop-toor-dal",
+      "name": "Toor Dal",
+      "category": "Pulses",
+      "farmerPricePerKg": 145,
+      "mandiAvgPricePerKg": 168,
+      "mandis": [
+        { "mandi": "Kalaburagi APMC", "price": 154 },
+        { "mandi": "Latur APMC", "price": 162 },
+        { "mandi": "Nagpur APMC", "price": 170 },
+        { "mandi": "Pune APMC", "price": 176 },
+        { "mandi": "Mumbai Vashi", "price": 178 }
+      ]
+    },
+    {
+      "id": "crop-rice",
+      "name": "Basmati Rice",
+      "category": "Grains",
+      "farmerPricePerKg": 58,
+      "mandiAvgPricePerKg": 74,
+      "mandis": [
+        { "mandi": "Karnal Mandi", "price": 66 },
+        { "mandi": "Ludhiana Mandi", "price": 68 },
+        { "mandi": "Delhi Azadpur", "price": 76 },
+        { "mandi": "Jaipur Mandi", "price": 78 },
+        { "mandi": "Mumbai Vashi", "price": 82 }
+      ]
+    },
+    {
+      "id": "crop-soybean",
+      "name": "Soybean",
+      "category": "Pulses",
+      "farmerPricePerKg": 46,
+      "mandiAvgPricePerKg": 55,
+      "mandis": [
+        { "mandi": "Indore Mandi", "price": 51 },
+        { "mandi": "Ujjain Mandi", "price": 52 },
+        { "mandi": "Latur APMC", "price": 55 },
+        { "mandi": "Nagpur APMC", "price": 58 },
+        { "mandi": "Kota Mandi", "price": 59 }
+      ]
+    }
+  ]
+}
