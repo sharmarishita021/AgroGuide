@@ -29,6 +29,7 @@ function ZoneWeatherBadge({ zone }) {
     if (!cleanZone) return undefined;
 
     const ctrl = new AbortController();
+    
     fetchZoneWeather(cleanZone, ctrl.signal)
       .then((info) => setResult({ zone: cleanZone, info }))
       .catch((e) => e.name !== 'AbortError' && setResult({ zone: cleanZone, info: null }));
