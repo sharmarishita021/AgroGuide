@@ -24,13 +24,6 @@ export default function FarmHealth({ onOpenConsultation }) {
     refetch
   } = useWeather(selectedDistrict?.lat, selectedDistrict?.lon);
 
-  // Function to handle redirecting to the teammate's consultation page
-  const handleConsultationRedirect = () => {
-    // If you are using React Router and have access to useNavigate, use that instead.
-    // Otherwise, this forces a page redirect:
-    window.location.href = '/consultation'; 
-  };
-
   return (
     <div className="farm-health-page container">
       <div className="page-header-with-hero">
@@ -56,14 +49,15 @@ export default function FarmHealth({ onOpenConsultation }) {
           </p>
 
           <div className="header-quick-actions">
-            {/* UPDATED BUTTON */}
-            <button
-              type="button"
-              className="btn-primary"
-              onClick={handleConsultationRedirect}
-            >
-              Request Agronomy Consultation
-            </button>
+            {onOpenConsultation && (
+              <button
+                type="button"
+                className="btn-primary"
+                onClick={onOpenConsultation}
+              >
+                Request Agronomy Consultation
+              </button>
+            )}
 
             <button
               type="button"
