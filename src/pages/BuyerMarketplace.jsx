@@ -226,8 +226,10 @@ function BuyerMarketplace() {
                     </div>
 
                     <div className="crop-actions">
+                     
+
                       <Link
-                        to={`/seller-profile/${product.sellerId}`}
+                       to={`/marketplace/seller-profile/${product.sellerId}`}
                         className="btn-primary"
                       >
                         View Seller

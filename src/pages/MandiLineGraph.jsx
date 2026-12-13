@@ -109,7 +109,8 @@ function MandiLineGraph() {
               </option>
             ))}
           </select>
-          <Link to="/" className="btn-secondary">
+          <Link to="/marketplace" className="btn-secondary">
+
             Back to Crops
           </Link>
         </div>

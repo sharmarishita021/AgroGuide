@@ -123,7 +123,8 @@ function SellerDashboard() {
   return (
     <section>
       <div className="page-nav-back">
-        <Link to="/" className="back-link">
+        <Link to="/marketplace" className="back-link">
+
           ← Back to Buyer Mode
         </Link>
       </div>

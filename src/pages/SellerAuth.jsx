@@ -16,8 +16,8 @@ function SellerAuth() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [errors, setErrors] = useState({});
+const redirectPath = location.state?.from || '/marketplace/seller';
 
-  const redirectPath = location.state?.from || '/seller';
 
   useEffect(() => {
     if (emailRef.current) {
@@ -85,7 +85,8 @@ function SellerAuth() {
   return (
     <section className="auth-container">
       <div className="page-nav-back">
-        <Link to="/" className="back-link">
+      <Link to="/marketplace" className="back-link">
+
           ← Back to Buyer Mode
         </Link>
       </div>

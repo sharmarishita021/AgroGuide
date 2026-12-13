@@ -37,7 +37,8 @@ function ViewSellerPage() {
   return (
     <section className="view-seller-wrap">
       <div className="page-nav-back">
-        <Link to="/" className="back-link">
+       <Link to="/marketplace" className="back-link">
+
           ← Back to Buyer Mode
         </Link>
       </div>
@@ -45,7 +46,7 @@ function ViewSellerPage() {
       {!seller ? (
         <div className="box-panel empty-state">
           <p className="muted-text">Seller profile not found.</p>
-          <Link to="/" className="btn-primary">
+         <Link to="/marketplace" className="btn-primary">
             Back to Buyer Mode
           </Link>
         </div>
