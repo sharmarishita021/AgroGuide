@@ -22,20 +22,20 @@ const commodityCrops = [ALL_CROP, ...crops];
 const DONE = ['Advisory Dispatched', 'Report Ready', 'Follow-Up Due', 'Resolved', 'Declined'];
 
 function ZoneWeatherBadge({ zone }) {
-  const [info, setInfo] = useState(null);
+  const [result, setResult] = useState({ zone: '', info: null });
+  const cleanZone = (zone || '').trim();
 
   useEffect(() => {
-    const clean = (zone || '').trim();
-    setInfo(null);
-    if (!clean) return undefined;
+    if (!cleanZone) return undefined;
 
     const ctrl = new AbortController();
-    fetchZoneWeather(clean, ctrl.signal)
-      .then(setInfo)
-      .catch((e) => e.name !== 'AbortError' && setInfo(null));
+    fetchZoneWeather(cleanZone, ctrl.signal)
+      .then((info) => setResult({ zone: cleanZone, info }))
+      .catch((e) => e.name !== 'AbortError' && setResult({ zone: cleanZone, info: null }));
     return () => ctrl.abort();
-  }, [zone]);
+  }, [cleanZone]);
 
+  const info = result.zone === cleanZone ? result.info : null;
   if (!info) return null;
   return (
     <span className="pf-role-badge">
