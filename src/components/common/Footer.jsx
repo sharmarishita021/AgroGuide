@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 
-export default function Footer({ onOpenConsultation, onOpenValidationTopic }) {
+export default function Footer({ onOpenConsultation }) {
   return (
     <footer className="site-footer">
       <div className="footer-container container">
@@ -36,13 +36,6 @@ export default function Footer({ onOpenConsultation, onOpenValidationTopic }) {
                 <li>
                   <button type="button" className="footer-action-link" onClick={onOpenConsultation}>
                     Agronomy Consultation Request
-                  </button>
-                </li>
-              )}
-              {onOpenValidationTopic && (
-                <li>
-                  <button type="button" className="footer-action-link" onClick={onOpenValidationTopic}>
-                    Form Validations &amp; Modal Architecture
                   </button>
                 </li>
               )}

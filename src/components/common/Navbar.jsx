@@ -126,22 +126,6 @@ export default function Navbar({ onOpenConsultation }) {
           </NavLink>
 
           <NavLink
-            to="/services"
-            className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
-            onClick={closeMenu}
-          >
-            Farm Services
-          </NavLink>
-
-          <NavLink
-            to="/profile"
-            className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
-            onClick={closeMenu}
-          >
-            Profile
-          </NavLink>
-
-          <NavLink
             to="/about"
             className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
             onClick={closeMenu}

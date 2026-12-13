@@ -58,7 +58,7 @@ const COPY = {
   hi: { weatherTitle: 'लाइव मौसम जानकारी', weatherSub: 'Open-Meteo से वर्तमान मौसम जानने के लिए शहर या जिला खोजें।', cityLabel: 'शहर या जिला', search: 'मौसम देखें', loading: 'लाइव मौसम प्राप्त हो रहा है...', retry: 'दोबारा प्रयास करें', language: 'English', analytics: 'फीडबैक विश्लेषण', average: 'औसत रेटिंग', total: 'कुल समीक्षाएँ', fiveStar: '5-स्टार समीक्षाएँ', faqHelpful: 'क्या यह उत्तर उपयोगी था?', yes: 'हाँ', no: 'नहीं', votes: 'प्रतिक्रियाएँ', faqTitle: 'अक्सर पूछे जाने वाले प्रश्न', faqSub: 'उत्तर खोजें या कृषि विषय के अनुसार फ़िल्टर करें।' }
 };
 
-export default function About({ onOpenConsultation, onOpenValidationTopic }) {
+export default function About({ onOpenConsultation }) {
   const { showToast } = useToast();
 
   const [openFaq, setOpenFaq] = useState(0);
