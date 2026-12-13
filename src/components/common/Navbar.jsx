@@ -86,7 +86,7 @@ export default function Navbar({ onOpenConsultation }) {
           >
             Farm Health
           </NavLink>
-
+         <NavLink to="/leaf-analyzer">Leaf Analyzer</NavLink> 
           <NavLink
             to="/schemes"
             className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
