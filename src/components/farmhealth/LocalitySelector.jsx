@@ -206,8 +206,10 @@ export default function LocalitySelector({ selectedDistrict, onSelectDistrict })
           <span className="strip-details">
             Soil: <em>{selectedDistrict.soilType}</em> | Aquifer: <em>{selectedDistrict.groundwaterStatus}</em>
           </span>
+        
         </div>
       )}
+      
     </div>
   );
 }

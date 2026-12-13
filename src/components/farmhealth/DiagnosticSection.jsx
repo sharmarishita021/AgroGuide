@@ -1,43 +1,22 @@
 import React, { useState } from 'react';
 
 const cropOptions = [
-  'Wheat',
-  'Basmati Rice',
-  'Mustard',
-  'Moong Dal',
-  'Sugarcane',
-  'Cotton',
-  'Maize',
-  'Potato',
-  'Tomato',
-  'Soybean',
+  'Wheat', 'Basmati Rice', 'Mustard', 'Moong Dal', 'Sugarcane', 
+  'Cotton', 'Maize', 'Potato', 'Tomato', 'Soybean'
 ];
 
 const symptomOptions = [
-  'Yellowing leaves',
-  'Slow growth',
-  'Leaf curling',
-  'Brown leaf edges',
-  'Purple/reddish leaves',
-  'Weak stems',
-  'Poor flowering',
-  'Poor fruit development',
-  'Wilting',
-  'Leaf spots',
+  'Yellowing leaves', 'Slow growth', 'Leaf curling', 'Brown leaf edges',
+  'Purple/reddish leaves', 'Weak stems', 'Poor flowering', 
+  'Poor fruit development', 'Wilting', 'Leaf spots'
 ];
 
 const pesticideTypes = [
-  'Insecticide',
-  'Fungicide',
-  'Herbicide',
-  'Combination / Other',
+  'Insecticide', 'Fungicide', 'Herbicide', 'Combination / Other'
 ];
 
 const quantityOptions = [
-  'Less than 25 kg',
-  '25–50 kg',
-  '50–100 kg',
-  'More than 100 kg',
+  'Less than 25 kg', '25–50 kg', '50–100 kg', 'More than 100 kg'
 ];
 
 export default function DiagnosticSection() {
@@ -57,13 +36,14 @@ export default function DiagnosticSection() {
   const [sulphate, setSulphate] = useState({ ...initFert });
 
   const [validationMsg, setValidationMsg] = useState('');
-  const [results, setResults] = useState([]);
+  
+  // --- NEW STATES FOR AI ---
+  const [aiResult, setAiResult] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
 
   const toggleSymptom = (sym) => {
     setSymptoms((prev) =>
-      prev.includes(sym)
-        ? prev.filter((s) => s !== sym)
-        : [...prev, sym]
+      prev.includes(sym) ? prev.filter((s) => s !== sym) : [...prev, sym]
     );
   };
 
@@ -72,134 +52,78 @@ export default function DiagnosticSection() {
     if (symptoms.length === 0) return 'Select at least one symptom.';
 
     const fertGroups = [urea, nitrogen, dap, mop, sulphate];
-
     for (const fg of fertGroups) {
       if (fg.used === 'Yes' && !fg.qty) {
         return 'Select quantity for all selected fertilizers.';
       }
     }
 
+    if (pesticideUsed === 'Yes' && !pesticideType) {
+      return 'Please select the type of pesticide used.';
+    }
+
     if (!lastDate) return 'Provide the last application date.';
+
+    const selectedDate = new Date(lastDate + 'T00:00:00');
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    if (selectedDate > today) return 'Application date cannot be in the future.';
 
     return '';
   };
 
-  const isLowOrAbsent = (fert) => {
-    if (fert.used === 'No') return true;
-
-    return fert.qty === 'Less than 25 kg';
-  };
-
-  const isExcess = (fert) => {
-    if (fert.used !== 'Yes') return false;
-
-    return (
-      fert.qty === '50–100 kg' ||
-      fert.qty === 'More than 100 kg'
-    );
-  };
-
-  const analyze = () => {
+  // --- NEW AI ANALYZE FUNCTION ---
+  const analyze = async () => {
     const msg = validate();
 
     if (msg) {
       setValidationMsg(msg);
-      setResults([]);
+      setAiResult(null);
       return;
     }
 
     setValidationMsg('');
+    setIsLoading(true);
+    setAiResult(null);
 
-    const findings = [];
+    const payload = {
+      crop,
+      symptoms,
+      organicFertilizer,
+      lastDate,
+      fertilizerHistory: {
+        Urea: urea,
+        Nitrogen: nitrogen,
+        DAP: dap,
+        MOP: mop,
+        Sulphate: sulphate
+      },
+      pesticideHistory: {
+        used: pesticideUsed,
+        type: pesticideType
+      }
+    };
 
-    if (
-      symptoms.includes('Yellowing leaves') &&
-      (isLowOrAbsent(nitrogen) || isLowOrAbsent(urea))
-    ) {
-      findings.push({
-        type: 'Issue',
-        title: 'Possible Nutrient Issue: Nitrogen deficiency',
-        suggestion:
-          'Consider nitrogen supplementation based on crop requirement. Avoid excessive application and prefer balanced nutrient management.',
+    try {
+      const response = await fetch('http://localhost:3000/api/analyze', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
       });
-    }
 
-    if (
-      symptoms.includes('Purple/reddish leaves') &&
-      isLowOrAbsent(dap)
-    ) {
-      findings.push({
-        type: 'Issue',
-        title: 'Possible Nutrient Issue: Phosphorus deficiency',
-        suggestion:
-          'Increase phosphate fertiliser according to recommended dose for the selected crop.',
-      });
-    }
+      if (!response.ok) {
+        throw new Error('Failed to fetch analysis from server');
+      }
 
-    if (
-      symptoms.includes('Brown leaf edges') &&
-      isLowOrAbsent(mop)
-    ) {
-      findings.push({
-        type: 'Issue',
-        title: 'Possible Nutrient Issue: Potassium deficiency',
-        suggestion:
-          'Apply potassium (MOP) to improve leaf health, following crop-specific guidelines.',
-      });
+      const data = await response.json();
+      setAiResult(data);
+    } catch (error) {
+      console.error(error);
+      setValidationMsg('An error occurred while analyzing. Make sure the backend is running.');
+    } finally {
+      setIsLoading(false);
     }
-
-    if (
-      symptoms.includes('Slow growth') &&
-      [urea, nitrogen, dap, mop, sulphate].every(isLowOrAbsent)
-    ) {
-      findings.push({
-        type: 'Issue',
-        title: 'Possible Nutrient Issue: General nutrient deficiency',
-        suggestion:
-          'Consider a balanced fertiliser program covering NPK and micronutrients.',
-      });
-    }
-
-    if (
-      [urea, nitrogen, dap, mop, sulphate].some(isExcess)
-    ) {
-      findings.push({
-        type: 'Risk',
-        title: 'Risk: Possible nutrient imbalance / over-application',
-        suggestion:
-          'Avoid unnecessary additional fertilizer. Follow recommended crop dosage and consider soil testing before repeated application.',
-      });
-    }
-
-    if (pesticideUsed === 'Yes') {
-      findings.push({
-        type: 'Risk',
-        title: 'Risk: Chemical-use risk',
-        suggestion:
-          'Avoid unnecessary repeated pesticide application. Use the appropriate pesticide only when required and prefer integrated pest management.',
-      });
-    }
-
-    if (organicFertilizer === 'Yes') {
-      findings.push({
-        type: 'Positive',
-        title: 'Positive Practice: Organic fertilizer use',
-        suggestion:
-          'Organic fertilizer can support soil health and improve organic matter.',
-      });
-    }
-
-    if (findings.length === 0) {
-      findings.push({
-        type: 'Info',
-        title:
-          'No major nutrient issue detected from the provided information.',
-        suggestion:
-          'This is only a preliminary rule-based assessment. For accurate diagnosis, consider professional soil testing.',
-      });
-    }
-
-    setResults(findings);
   };
 
   return (
@@ -214,29 +138,22 @@ export default function DiagnosticSection() {
 
           {/* LEFT COLUMN */}
           <div className="diag-col diag-col--left">
-
             <fieldset className="diag-fieldset">
               <legend>Crop Information</legend>
-
               <label htmlFor="crop-select">Crop</label>
-
               <select
                 id="crop-select"
                 value={crop}
                 onChange={(e) => setCrop(e.target.value)}
               >
                 <option value="">-- Select Crop --</option>
-
                 {cropOptions.map((c) => (
-                  <option key={c} value={c}>
-                    {c}
-                  </option>
+                  <option key={c} value={c}>{c}</option>
                 ))}
               </select>
 
               <div className="symptom-options">
                 <span>Symptoms (choose all that apply):</span>
-
                 {symptomOptions.map((sym) => (
                   <label key={sym}>
                     <input
@@ -252,56 +169,34 @@ export default function DiagnosticSection() {
 
             <fieldset className="diag-fieldset">
               <legend>Previous Chemical Use</legend>
-
               <label>Previous pesticide used?</label>
-
               <div className="diag-radio-row">
                 <label>
                   <input
-                    type="radio"
-                    name="pesticideUsed"
-                    value="Yes"
+                    type="radio" name="pesticideUsed" value="Yes"
                     checked={pesticideUsed === 'Yes'}
-                    onChange={(e) =>
-                      setPesticideUsed(e.target.value)
-                    }
-                  />
-                  Yes
+                    onChange={(e) => { setPesticideUsed(e.target.value); setPesticideType(''); }}
+                  /> Yes
                 </label>
-
                 <label>
                   <input
-                    type="radio"
-                    name="pesticideUsed"
-                    value="No"
+                    type="radio" name="pesticideUsed" value="No"
                     checked={pesticideUsed === 'No'}
-                    onChange={(e) =>
-                      setPesticideUsed(e.target.value)
-                    }
-                  />
-                  No
+                    onChange={(e) => { setPesticideUsed(e.target.value); setPesticideType(''); }}
+                  /> No
                 </label>
               </div>
 
               {pesticideUsed === 'Yes' && (
                 <>
-                  <label htmlFor="pest-type">
-                    Type of pesticide used
-                  </label>
-
+                  <label htmlFor="pest-type">Type of pesticide used</label>
                   <select
-                    id="pest-type"
-                    value={pesticideType}
-                    onChange={(e) =>
-                      setPesticideType(e.target.value)
-                    }
+                    id="pest-type" value={pesticideType}
+                    onChange={(e) => setPesticideType(e.target.value)}
                   >
                     <option value="">-- Select Type --</option>
-
                     {pesticideTypes.map((t) => (
-                      <option key={t} value={t}>
-                        {t}
-                      </option>
+                      <option key={t} value={t}>{t}</option>
                     ))}
                   </select>
                 </>
@@ -310,124 +205,64 @@ export default function DiagnosticSection() {
 
             <fieldset className="diag-fieldset">
               <legend>Organic Fertilizer</legend>
-
               <label>Organic fertilizer used?</label>
-
               <div className="diag-radio-row">
                 <label>
                   <input
-                    type="radio"
-                    name="organicFertilizer"
-                    value="Yes"
+                    type="radio" name="organicFertilizer" value="Yes"
                     checked={organicFertilizer === 'Yes'}
-                    onChange={(e) =>
-                      setOrganicFertilizer(e.target.value)
-                    }
-                  />
-                  Yes
+                    onChange={(e) => setOrganicFertilizer(e.target.value)}
+                  /> Yes
                 </label>
-
                 <label>
                   <input
-                    type="radio"
-                    name="organicFertilizer"
-                    value="No"
+                    type="radio" name="organicFertilizer" value="No"
                     checked={organicFertilizer === 'No'}
-                    onChange={(e) =>
-                      setOrganicFertilizer(e.target.value)
-                    }
-                  />
-                  No
+                    onChange={(e) => setOrganicFertilizer(e.target.value)}
+                  /> No
                 </label>
               </div>
             </fieldset>
-
           </div>
 
           {/* RIGHT COLUMN */}
           <div className="diag-col diag-col--right">
-
             <fieldset className="diag-fieldset">
               <legend>Nutrient / Fertilizer History</legend>
-
               {[
                 { name: 'Urea', state: urea, setState: setUrea },
-                {
-                  name: 'Nitrogen',
-                  state: nitrogen,
-                  setState: setNitrogen,
-                },
-                {
-                  name: 'DAP / Phosphate',
-                  state: dap,
-                  setState: setDap,
-                },
-                {
-                  name: 'MOP / Potassium',
-                  state: mop,
-                  setState: setMop,
-                },
-                {
-                  name: 'Sulphate',
-                  state: sulphate,
-                  setState: setSulphate,
-                },
+                { name: 'Nitrogen', state: nitrogen, setState: setNitrogen },
+                { name: 'DAP / Phosphate', state: dap, setState: setDap },
+                { name: 'MOP / Potassium', state: mop, setState: setMop },
+                { name: 'Sulphate', state: sulphate, setState: setSulphate },
               ].map((f) => (
                 <div className="fertilizer-group" key={f.name}>
                   <label>{f.name} used?</label>
-
                   <div className="diag-radio-row">
                     <label>
                       <input
-                        type="radio"
-                        name={`${f.name}-used`}
-                        value="Yes"
+                        type="radio" name={`${f.name}-used`} value="Yes"
                         checked={f.state.used === 'Yes'}
-                        onChange={(e) =>
-                          f.setState({
-                            used: e.target.value,
-                            qty: '',
-                          })
-                        }
-                      />
-                      Yes
+                        onChange={(e) => f.setState({ used: e.target.value, qty: '' })}
+                      /> Yes
                     </label>
-
                     <label>
                       <input
-                        type="radio"
-                        name={`${f.name}-used`}
-                        value="No"
+                        type="radio" name={`${f.name}-used`} value="No"
                         checked={f.state.used === 'No'}
-                        onChange={(e) =>
-                          f.setState({
-                            used: e.target.value,
-                            qty: '',
-                          })
-                        }
-                      />
-                      No
+                        onChange={(e) => f.setState({ used: e.target.value, qty: '' })}
+                      /> No
                     </label>
                   </div>
 
                   {f.state.used === 'Yes' && (
                     <select
                       value={f.state.qty}
-                      onChange={(e) =>
-                        f.setState({
-                          ...f.state,
-                          qty: e.target.value,
-                        })
-                      }
+                      onChange={(e) => f.setState({ ...f.state, qty: e.target.value })}
                     >
-                      <option value="">
-                        -- Select Quantity --
-                      </option>
-
+                      <option value="">-- Select Quantity --</option>
                       {quantityOptions.map((q) => (
-                        <option key={q} value={q}>
-                          {q}
-                        </option>
+                        <option key={q} value={q}>{q}</option>
                       ))}
                     </select>
                   )}
@@ -437,46 +272,55 @@ export default function DiagnosticSection() {
 
             <fieldset className="diag-fieldset">
               <legend>Application History</legend>
-
-              <label htmlFor="last-date">
-                Last fertilizer/pesticide application date
-              </label>
-
+              <label htmlFor="last-date">Last fertilizer/pesticide application date</label>
               <input
-                type="date"
-                id="last-date"
-                value={lastDate}
+                type="date" id="last-date" value={lastDate}
                 onChange={(e) => setLastDate(e.target.value)}
               />
             </fieldset>
-
           </div>
         </div>
 
         {validationMsg && (
-          <div className="validation-msg">
+          <div className="validation-msg" style={{ color: 'red', margin: '10px 0' }}>
             {validationMsg}
           </div>
         )}
 
-        <button type="submit" className="analyze-btn">
-          Analyze
+        <button 
+          type="submit" 
+          className="analyze-btn" 
+          disabled={isLoading}
+        >
+          {isLoading ? 'Analyzing...' : 'Analyze'}
         </button>
       </form>
 
-      {results.length > 0 && (
+      {/* --- NEW AI RESULTS SECTION --- */}
+      {aiResult && (
         <div className="result-section">
-          {results.map((res, idx) => (
-            <div className="result-card" key={idx}>
-              <h4>{res.title}</h4>
-              <p>{res.suggestion}</p>
-            </div>
-          ))}
+          <div className="result-card" style={{ borderLeft: '4px solid #4CAF50', paddingLeft: '15px', marginBottom: '15px' }}>
+            <h4>AI Diagnosis</h4>
+            <p>{aiResult.diagnosis}</p>
+          </div>
 
-          <div className="disclaimer">
+          <div className="result-card" style={{ borderLeft: '4px solid #2196F3', paddingLeft: '15px', marginBottom: '15px' }}>
+            <h4>Recommended N-P-K Dosage</h4>
+            <ul>
+              <li><strong>Nitrogen (N):</strong> {aiResult.recommendedN}</li>
+              <li><strong>Phosphorus (P):</strong> {aiResult.recommendedP}</li>
+              <li><strong>Potassium (K):</strong> {aiResult.recommendedK}</li>
+            </ul>
+          </div>
+
+          <div className="result-card" style={{ borderLeft: '4px solid #FF9800', paddingLeft: '15px' }}>
+            <h4>Additional Advice</h4>
+            <p>{aiResult.additionalAdvice}</p>
+          </div>
+
+          <div className="disclaimer" style={{ marginTop: '20px', fontSize: '0.9em', color: '#666' }}>
             <em>
-              This is a preliminary rule-based recommendation and not a
-              laboratory soil test or professional diagnosis.
+              AI-generated suggestions. Please consult a local agronomist or perform a soil test before applying chemicals.
             </em>
           </div>
         </div>

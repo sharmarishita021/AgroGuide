@@ -1,6 +1,7 @@
 ﻿import { useState } from 'react';
 import { BrowserRouter, Routes, Route, NavLink, Link, Navigate, Outlet } from 'react-router-dom';
 
+
 import { ToastProvider } from './context/ToastContext';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { MarketplaceProvider, useMarketplace } from './context/MarketplaceContext';
@@ -13,6 +14,7 @@ import ProtectedRoute from './components/common/ProtectedRoute';
 import Home from './pages/Home';
 import FarmHealth from './pages/FarmHealth';
 import Schemes from './pages/Schemes';
+import ExpertConsultationModal from './components/common/ExpertConsultationModal';
 import GoGreen from './pages/GoGreen';
 import Profile from './pages/Profile';
 import Consultation from './pages/Consultation';
@@ -79,6 +81,10 @@ function MarketplaceLayout() {
 
 function AppShell() {
   const { currentUser } = useAuth();
+  const [isConsultationOpen, setIsConsultationOpen] = useState(false);
+
+  const openConsultation = () => setIsConsultationOpen(true);
+  const closeConsultation = () => setIsConsultationOpen(false);
 
   return (
     <div className="app-layout">
@@ -88,7 +94,10 @@ function AppShell() {
         <Routes>
           <Route path="/" element={<Home />} />
 
-          <Route path="/farm-health" element={<FarmHealth />} />
+          <Route
+            path="/farm-health"
+            element={<FarmHealth onOpenConsultation={openConsultation} />}
+          />
           <Route path="/go-green" element={<GoGreen />} />
           <Route path="/schemes" element={<Schemes />} />
           <Route path="/consultation" element={<Consultation />} />
@@ -117,6 +126,11 @@ function AppShell() {
       </div>
 
       <Footer />
+
+      <ExpertConsultationModal
+        isOpen={isConsultationOpen}
+        onClose={closeConsultation}
+      />
     </div>
   );
 }

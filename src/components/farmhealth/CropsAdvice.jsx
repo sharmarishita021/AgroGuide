@@ -2,16 +2,52 @@
 import React, { useState } from 'react';
 import { getCropImage } from '../../data/imagesData';
 
-/**
- * CropsAdvice Component
- * Displays favourable crops for the selected district with:
- * - Crop name
- * - Water requirement
- * - Sowing season
- * - Expected yield
- * - Soil suitability
- * - Current weather outlook
- */
+// Calculates a weather-based suitability score for each crop.
+function getWeatherSuitability(crop, current, rainfall) {
+  let score = 60;
+
+  const waterNeed = (crop.waterNeed || '').toLowerCase();
+  const moisture = current?.soilMoisture ?? 0.24;
+  const et0 = current?.et0 ?? 4.1;
+
+  // Check soil moisture against crop water requirement.
+  if (moisture < 0.15) {
+    if (waterNeed.includes('high')) score -= 12;
+    else if (waterNeed.includes('low')) score += 12;
+  } else if (moisture >= 0.30) {
+    if (waterNeed.includes('high')) score += 10;
+    else if (waterNeed.includes('medium')) score += 5;
+  }
+
+  // Check expected rainfall.
+  if (rainfall >= 25) {
+    if (waterNeed.includes('high')) score += 12;
+    else if (waterNeed.includes('medium')) score += 6;
+  } else if (rainfall < 5) {
+    if (waterNeed.includes('high')) score -= 8;
+    else if (waterNeed.includes('medium')) score -= 3;
+    else if (waterNeed.includes('low')) score += 3;
+  }
+
+  // Check atmospheric water demand.
+  if (et0 >= 5) {
+    if (waterNeed.includes('high')) score -= 8;
+    else if (waterNeed.includes('low')) score += 4;
+  }
+
+  score = Math.max(0, Math.min(100, score));
+
+  let label = 'Moderate Weather Match';
+
+  if (score >= 75) {
+    label = 'Good Weather Match';
+  } else if (score < 50) {
+    label = 'Low Weather Match';
+  }
+
+  return { score, label };
+}
+
 export default function CropsAdvice({
   district,
   weather,
@@ -44,17 +80,31 @@ export default function CropsAdvice({
     ...new Set(seasonalCrops.map((crop) => crop.type))
   ];
 
-  const filteredCrops =
-    filterType === 'All'
-      ? seasonalCrops
-      : seasonalCrops.filter((crop) => crop.type === filterType);
-
   const forecast = weather?.daily || [];
 
   const fiveDayRainfall = forecast.reduce(
     (total, day) => total + (day.rainSum || 0),
     0
   );
+
+  const current = weather?.current;
+
+  // Rank crops using the latest available weather data.
+  const rankedCrops = seasonalCrops
+    .map((crop) => ({
+      ...crop,
+      weatherMatch: getWeatherSuitability(
+        crop,
+        current,
+        fiveDayRainfall
+      )
+    }))
+    .sort((a, b) => b.weatherMatch.score - a.weatherMatch.score);
+
+  const filteredCrops =
+    filterType === 'All'
+      ? rankedCrops
+      : rankedCrops.filter((crop) => crop.type === filterType);
 
   return (
     <div className="crops-advice-container">
@@ -73,7 +123,6 @@ export default function CropsAdvice({
           </div>
         </div>
 
-        {/* Filter Tabs */}
         {cropTypes.length > 1 && (
           <div className="filter-tabs-row">
             {cropTypes.map((type) => (
@@ -108,6 +157,23 @@ export default function CropsAdvice({
         </span>
       </div>
 
+      <div className="condition-card" style={{ marginBottom: '20px' }}>
+        <span className="condition-label">Weather-Based Crop Ranking</span>
+
+        <strong className="condition-value">
+          {weatherLoading
+            ? 'Updating crop recommendations...'
+            : weather?.isFallback
+              ? 'Using fallback weather data'
+              : 'Recommendations updated using live weather'}
+        </strong>
+
+        <span className="condition-note">
+          Ranking considers soil moisture, rainfall and water demand.
+          Scores are indicative, not scientifically validated crop predictions.
+        </span>
+      </div>
+
       <div className="crops-grid">
         {filteredCrops.map((crop, idx) => {
           const cropImg = getCropImage(crop.name, crop.type);
@@ -135,6 +201,20 @@ export default function CropsAdvice({
                 </div>
 
                 <div className="crop-details-list">
+                  <div className="detail-item">
+                    <span className="detail-label">Weather Suitability:</span>
+                    <span className="detail-value highlight">
+                      {crop.weatherMatch.score}/100
+                    </span>
+                  </div>
+
+                  <div className="detail-item">
+                    <span className="detail-label">Weather Match:</span>
+                    <span className="detail-value">
+                      {crop.weatherMatch.label}
+                    </span>
+                  </div>
+
                   <div className="detail-item">
                     <span className="detail-label">Water Requirement:</span>
                     <span className="detail-value">{crop.waterNeed}</span>

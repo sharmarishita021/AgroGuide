@@ -1,0 +1,21 @@
+[
+  {
+    "id": "KRISHI-ADV-453787",
+    "submittedAt": "2026-12-13T12:20:03.561Z",
+    "farmerName": "Prateek",
+    "phone": "9876545678",
+    "stateId": "RJ",
+    "district": "Jaipur",
+    "crop": "Wheat",
+    "acres": "4.5",
+    "soilType": "Alluvial Loamy Soil",
+    "urgency": "Medium Priority (24-48 hrs)",
+    "consultationType": "Remote",
+    "consultantCount": 1,
+    "description": "soil moisture conditions",
+    "agreeTerms": true,
+    "stateName": "Rajasthan",
+    "createdAt": "05:50 PM",
+    "assignedConsultant": "Open Pool"
+  }
+]

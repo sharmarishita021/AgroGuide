@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import '../css_pages/FarmHealth.css';
 import { DISTRICTS_DATA } from '../data/localitiesData';
@@ -25,6 +24,13 @@ export default function FarmHealth({ onOpenConsultation }) {
     refetch
   } = useWeather(selectedDistrict?.lat, selectedDistrict?.lon);
 
+  // Function to handle redirecting to the teammate's consultation page
+  const handleConsultationRedirect = () => {
+    // If you are using React Router and have access to useNavigate, use that instead.
+    // Otherwise, this forces a page redirect:
+    window.location.href = '/consultation'; 
+  };
+
   return (
     <div className="farm-health-page container">
       <div className="page-header-with-hero">
@@ -50,25 +56,22 @@ export default function FarmHealth({ onOpenConsultation }) {
           </p>
 
           <div className="header-quick-actions">
-            {onOpenConsultation && (
-              <>
-                <button
-                  type="button"
-                  className="btn-primary"
-                  onClick={onOpenConsultation}
-                >
-                  Request Agronomy Consultation
-                </button>
+            {/* UPDATED BUTTON */}
+            <button
+              type="button"
+              className="btn-primary"
+              onClick={handleConsultationRedirect}
+            >
+              Request Agronomy Consultation
+            </button>
 
-                <button
-                  type="button"
-                  className="btn-secondary"
-                  onClick={() => setIsPledgeModalOpen(true)}
-                >
-                  Sign Sustainable Farmer Pledge
-                </button>
-              </>
-            )}
+            <button
+              type="button"
+              className="btn-secondary"
+              onClick={() => setIsPledgeModalOpen(true)}
+            >
+              Sign Sustainable Farmer Pledge
+            </button>
           </div>
         </div>
       </div>
@@ -119,7 +122,7 @@ export default function FarmHealth({ onOpenConsultation }) {
           </section>
 
           <section className="regional-conditions-section">
-            <RegionalConditions district={selectedDistrict} />
+            {/* <RegionalConditions district={selectedDistrict} /> */}
           </section>
 
           <section className="crops-section">
@@ -132,7 +135,12 @@ export default function FarmHealth({ onOpenConsultation }) {
           </section>
 
           <section className="vulnerabilities-section">
-            <VulnerabilitiesCard district={selectedDistrict} />
+            <VulnerabilitiesCard
+              district={selectedDistrict}
+              weather={weatherData}
+              weatherLoading={weatherLoading}
+              weatherError={weatherError}
+            />
           </section>
         </div>
       )}
