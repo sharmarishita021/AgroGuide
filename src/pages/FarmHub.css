@@ -1424,3 +1424,231 @@
   }
 }
 
+/* Refined Field Hub and services layout */
+.kisanhub-page,
+.farm-services-page {
+  padding-top: clamp(24px, 4vw, 44px);
+  padding-bottom: clamp(48px, 7vw, 80px);
+}
+
+.kh-hero,
+.fs-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgba(187, 247, 208, 0.6);
+  background:
+    radial-gradient(ellipse at 88% 8%, rgba(74, 222, 128, 0.23), transparent 34%),
+    radial-gradient(ellipse at 4% 100%, rgba(16, 185, 129, 0.2), transparent 36%),
+    linear-gradient(135deg, #082f1d 0%, #14532d 52%, #166534 100%);
+  box-shadow: 0 20px 45px rgba(6, 40, 23, 0.18);
+}
+
+.kh-hero::after,
+.fs-hero::after {
+  position: absolute;
+  z-index: -1;
+  right: -58px;
+  bottom: -120px;
+  width: 300px;
+  height: 300px;
+  border: 1px solid rgba(220, 252, 231, 0.14);
+  border-radius: 50%;
+  content: '';
+  box-shadow: 0 0 0 28px rgba(220, 252, 231, 0.035), 0 0 0 58px rgba(220, 252, 231, 0.025);
+  pointer-events: none;
+}
+
+.kh-hero h1,
+.fs-hero h1 {
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+
+.kh-hero > p,
+.fs-hero > p {
+  max-width: 62ch;
+  line-height: 1.7;
+}
+
+.kh-eyebrow,
+.fs-eyebrow {
+  padding: 6px 12px;
+  border-color: rgba(220, 252, 231, 0.35);
+  background: rgba(220, 252, 231, 0.1);
+  backdrop-filter: blur(8px);
+}
+
+.farm-hub-tabs,
+.kh-tabs,
+.fs-hero-tabs {
+  position: relative;
+  z-index: 1;
+  gap: 9px;
+}
+
+.kh-tab-btn,
+.fs-hero-tab,
+.farm-hub-tabs button {
+  min-height: 42px;
+  border-radius: 12px;
+  transition: transform 180ms ease, background 180ms ease, box-shadow 180ms ease;
+}
+
+.kh-tab-btn:hover,
+.fs-hero-tab:hover {
+  transform: translateY(-1px);
+}
+
+.kh-tab-btn.active,
+.fs-hero-tab.active {
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.15);
+}
+
+.kh-panel,
+.fs-controls-card,
+.fs-bookings-section,
+.fs-onboard-card {
+  border-color: #e1eae2;
+  border-radius: 20px;
+  box-shadow: 0 12px 32px rgba(27, 55, 35, 0.06);
+}
+
+.kh-panel {
+  padding: clamp(20px, 3vw, 30px);
+}
+
+.kh-inputs-grid label,
+.fs-session-grid label {
+  gap: 8px;
+  letter-spacing: 0.045em;
+}
+
+.kh-inputs-grid input,
+.kh-inputs-grid select,
+.fs-session-grid input,
+.fs-session-grid select {
+  min-height: 46px;
+  border-radius: 11px;
+  background: #fbfdfb;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.kh-inputs-grid input:focus,
+.kh-inputs-grid select:focus,
+.fs-session-grid input:focus,
+.fs-session-grid select:focus {
+  outline: 0;
+  border-color: #16834a;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(22, 131, 74, 0.12);
+}
+
+.kh-summary-strip {
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #cfe8d3;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #f3fbf3, #eaf7ec);
+}
+
+.kh-summary-strip > div {
+  min-width: 0;
+  padding: 18px 20px;
+}
+
+.kh-summary-strip > div + div {
+  border-left: 1px solid #d5e9d8;
+}
+
+.kh-summary-strip strong {
+  display: block;
+  margin: 4px 0;
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+}
+
+.kh-summary-strip small {
+  display: block;
+  color: #5b7160;
+  font-size: 0.76rem;
+  line-height: 1.5;
+}
+
+.kh-option-card,
+.kh-twin-card,
+.kh-buyer-card,
+.fs-provider-card {
+  border: 1px solid #e0e9e1;
+  border-radius: 18px;
+  box-shadow: 0 6px 20px rgba(27, 55, 35, 0.045);
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.kh-option-card:hover,
+.kh-twin-card:hover,
+.kh-buyer-card:hover,
+.fs-provider-card:hover {
+  transform: translateY(-3px);
+  border-color: #b7d8be;
+  box-shadow: 0 14px 28px rgba(27, 55, 35, 0.09);
+}
+
+.fs-provider-card.best {
+  border: 1px solid #63ad78;
+  box-shadow: 0 10px 28px rgba(21, 128, 61, 0.12);
+}
+
+.fs-results-head h2,
+.fs-results-section > h2,
+.fs-bookings-section > h2,
+.fs-onboard-card > h2 {
+  color: #174b2b;
+  font-family: 'Manrope', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.fs-results-section,
+.fs-bookings-section {
+  margin-top: 22px;
+}
+
+.fs-results-section > h2,
+.fs-bookings-section > h2 {
+  margin-bottom: 14px;
+}
+
+.kh-actions-row .btn-primary,
+.kh-actions-row .btn-secondary,
+.fs-price-row .btn-primary {
+  min-height: 42px;
+  border-radius: 11px;
+}
+
+@media (max-width: 700px) {
+  .kh-summary-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .kh-summary-strip > div + div {
+    border-top: 1px solid #d5e9d8;
+    border-left: 0;
+  }
+
+  .kh-actions-row > button {
+    flex: 1 1 140px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kh-tab-btn,
+  .fs-hero-tab,
+  .farm-hub-tabs button,
+  .kh-option-card,
+  .kh-twin-card,
+  .kh-buyer-card,
+  .fs-provider-card {
+    transition: none;
+  }
+}
+

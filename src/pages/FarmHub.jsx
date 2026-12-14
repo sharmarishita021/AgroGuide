@@ -128,9 +128,9 @@ function FieldHub({ section, setSection }) {
           </div>
 
           <div className="kh-summary-strip">
-            <div><span>RESIDUE</span><strong>{tonnes}T ({area} Ac)</strong><small>{cropCfg.rate}T / acre</small></div>
-            <div><span>EST. AMOUNT (TOP)</span><strong>₹{summary.top.toLocaleString('en-IN')}</strong><small>Avg ₹{summary.avg.toLocaleString('en-IN')} • ₹{summary.perAcreTop.toLocaleString('en-IN')}/Ac</small></div>
-            <div><span>SOWING</span><strong>{cropCfg.window}</strong><small>Range: ₹{summary.min.toLocaleString('en-IN')} – ₹{summary.top.toLocaleString('en-IN')}</small></div>
+            <div><span>RESIDUE</span><strong>{tonnes} T ({area} Ac)</strong><small>{cropCfg.rate} T/acre</small></div>
+            <div><span>EST. AMOUNT (TOP)</span><strong>₹{summary.top.toLocaleString('en-IN')}</strong><small>Avg ₹{summary.avg.toLocaleString('en-IN')}  •  ₹{summary.perAcreTop.toLocaleString('en-IN')}/Ac</small></div>
+            <div><span>SOWING</span><strong>{cropCfg.window}</strong><small>Range: ₹{summary.min.toLocaleString('en-IN')} - ₹{summary.top.toLocaleString('en-IN')}</small></div>
           </div>
 
           <div className="kh-actions-row">

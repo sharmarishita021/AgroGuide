@@ -1,6 +1,4 @@
-// @vitest-environment jsdom
-import '@testing-library/jest-dom/vitest';
-import { describe, test, expect, vi, beforeEach } from 'vitest';
+import React from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
@@ -8,8 +6,8 @@ import { AuthProvider } from '../context/AuthContext';
 import { ToastProvider } from '../context/ToastContext';
 import Consultation from './Consultation';
 
-vi.mock('../utils/zoneWeather', () => ({
-  fetchZoneWeather: vi.fn().mockResolvedValue(null),
+jest.mock('../utils/zoneWeather', () => ({
+  fetchZoneWeather: jest.fn().mockResolvedValue(null),
 }));
 
 const renderConsultation = () =>
@@ -26,7 +24,7 @@ const renderConsultation = () =>
 describe('Consultation', () => {
   beforeEach(() => {
     window.localStorage.clear();
-    vi.clearAllMocks();
+    jest.clearAllMocks();
   });
 
   test('opens a consultation form for a specialist', async () => {
@@ -38,5 +36,19 @@ describe('Consultation', () => {
 
     expect(screen.getByRole('dialog')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /Open Case with/ })).toBeInTheDocument();
+  });
+
+  test('filters agronomists by specialty', async () => {
+    const user = userEvent.setup();
+    renderConsultation();
+
+    await user.selectOptions(
+      screen.getByLabelText('Specialty'),
+      'Post-Harvest Mandi Storage & Grading'
+    );
+
+    expect(screen.getByRole('heading', { name: 'Agronomists (2)' })).toBeInTheDocument();
+    expect(screen.getByText('Dr. Harvinder Singh Brar')).toBeInTheDocument();
+    expect(screen.getByText('Er. Vikramaditya Singh')).toBeInTheDocument();
   });
 });

@@ -1,4 +1,4 @@
-import { describe, test, expect, vi, afterEach } from 'vitest';
+import { describe, test, expect, jest, afterEach } from '@jest/globals';
 import { calculateDistanceKm, getProximityLabel } from '../src/utils/distance.js';
 import { geocodeLocation } from '../src/utils/geocoding.js';
 import { getMandiBenchmark, BENCHMARK_MANDIS } from '../src/services/mandiService.js';
@@ -6,22 +6,20 @@ import { buildAgroAlerts } from '../src/utils/weatherAlerts.js';
 import { calculateResiduePlan, matchFieldTwins } from '../src/utils/fieldTwins.js';
 import { rankServiceProviders } from '../src/utils/servicePricing.js';
 
-// Helper to simulate fetch responses cleanly
+const originalFetch = global.fetch;
+
 const mockFetchResponse = (ok, data) => {
-  vi.stubGlobal(
-    'fetch',
-    vi.fn().mockResolvedValueOnce({
-      ok,
-      status: ok ? 200 : 403,
-      json: async () => data,
-    })
-  );
+  global.fetch = jest.fn().mockResolvedValueOnce({
+    ok,
+    status: ok ? 200 : 403,
+    json: async () => data,
+  });
 };
 
 describe('agriculture utility functions', () => {
   afterEach(() => {
-    vi.restoreAllMocks();
-    vi.unstubAllGlobals();
+    jest.restoreAllMocks();
+    global.fetch = originalFetch;
   });
 
   test('calculates distance and proximity', () => {
@@ -57,8 +55,8 @@ describe('agriculture utility functions', () => {
   });
 
   test('falls back gracefully when Nominatim API fails', async () => {
-    vi.spyOn(console, 'warn').mockImplementation(() => {});
-    vi.spyOn(console, 'error').mockImplementation(() => {});
+    jest.spyOn(console, 'warn').mockImplementation(() => {});
+    jest.spyOn(console, 'error').mockImplementation(() => {});
     mockFetchResponse(false, {});
 
     const location = await geocodeLocation('561203');

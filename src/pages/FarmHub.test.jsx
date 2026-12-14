@@ -1,6 +1,4 @@
-// @vitest-environment jsdom
-import '@testing-library/jest-dom/vitest';
-import { describe, test, expect, vi, beforeEach } from 'vitest';
+import React from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
@@ -8,8 +6,8 @@ import { AuthProvider } from '../context/AuthContext';
 import { ToastProvider } from '../context/ToastContext';
 import FarmHub from './FarmHub';
 
-vi.mock('../utils/zoneWeather', () => ({
-  fetchZoneWeather: vi.fn().mockResolvedValue(null),
+jest.mock('../utils/zoneWeather', () => ({
+  fetchZoneWeather: jest.fn().mockResolvedValue(null),
 }));
 
 const renderFarmHub = () =>
@@ -26,7 +24,7 @@ const renderFarmHub = () =>
 describe('FarmHub', () => {
   beforeEach(() => {
     window.localStorage.clear();
-    vi.clearAllMocks();
+    jest.clearAllMocks();
   });
 
   test('switches from Field Hub to Farm Services', async () => {
@@ -38,5 +36,16 @@ describe('FarmHub', () => {
     expect(
       screen.getByRole('heading', { name: 'Kisan Machinery & Custom Hiring' })
     ).toBeInTheDocument();
+  });
+
+  test('updates residue estimate when acres change', async () => {
+    const user = userEvent.setup();
+    renderFarmHub();
+
+    const acresInput = screen.getByLabelText('Acres');
+    await user.clear(acresInput);
+    await user.type(acresInput, '5');
+
+    expect(screen.getByText('12 T (5 Ac)')).toBeInTheDocument();
   });
 });
