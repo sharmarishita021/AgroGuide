@@ -544,13 +544,8 @@ input, select, textarea {
   background-color: #0f172a;
   color: #ffffff;
   box-shadow: var(--shadow-lg);
-  animation: slideIn 0.25s ease-out;
+  border: 1px solid rgba(255, 255, 255, 0.12);
   font-size: 0.9rem;
-}
-
-@keyframes slideIn {
-  from { transform: translateX(100%); opacity: 0; }
-  to { transform: translateX(0); opacity: 1; }
 }
 
 .toast-card.toast-success {
@@ -575,9 +570,18 @@ input, select, textarea {
 }
 
 .toast-close-btn {
-  color: #94a3b8;
-  font-size: 1.2rem;
-  padding: 0 4px;
+  color: #cbd5e1;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.toast-close-btn:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
 }
 
 /* ==========================================================================
