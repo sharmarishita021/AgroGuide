@@ -1,9 +1,7 @@
-﻿import { useState } from 'react';
-import { BrowserRouter, Routes, Route, NavLink, Link, Navigate, Outlet } from 'react-router-dom';
-
+﻿import { BrowserRouter, Routes, Route, NavLink, Link, Navigate, Outlet } from 'react-router-dom';
 
 import { ToastProvider } from './context/ToastContext';
-import { AuthProvider, useAuth } from './context/AuthContext';
+import { AuthProvider } from './context/AuthContext';
 import { MarketplaceProvider, useMarketplace } from './context/MarketplaceContext';
 import './Marketplace.css';
 
@@ -14,7 +12,6 @@ import ProtectedRoute from './components/common/ProtectedRoute';
 import Home from './pages/Home';
 import FarmHealth from './pages/FarmHealth';
 import Schemes from './pages/Schemes';
-import ExpertConsultationModal from './components/common/ExpertConsultationModal';
 import GoGreen from './pages/GoGreen';
 import Profile from './pages/Profile';
 import Consultation from './pages/Consultation';
@@ -30,7 +27,9 @@ import LeafAnalyzer from './pages/LeafAnalyzer';
 
 function MarketplaceLayout() {
   const { currentUser, logoutUser, notice, setNotice } = useMarketplace();
-  const navClass = ({ isActive }) => (isActive ? 'nav-link active' : 'nav-link');
+
+  const navClass = ({ isActive }) =>
+    isActive ? 'nav-link active' : 'nav-link';
 
   return (
     <div className="marketplace-page">
@@ -45,21 +44,41 @@ function MarketplaceLayout() {
           </Link>
 
           <nav className="nav-tabs" aria-label="Marketplace Navigation">
-            <NavLink to="/marketplace" end className={navClass}>Buyer Mode</NavLink>
+            <NavLink to="/marketplace" end className={navClass}>
+              Buyer Mode
+            </NavLink>
+
             <NavLink to="/marketplace/seller" className={navClass}>
               Seller Mode {!currentUser && '🔒'}
             </NavLink>
-            <NavLink to="/marketplace/mandi" className={navClass}>Mandi Prices</NavLink>
+
+            <NavLink to="/marketplace/mandi" className={navClass}>
+              Mandi Prices
+            </NavLink>
           </nav>
 
           <div className="header-right">
             {currentUser ? (
               <div className="account-chip">
-                <span className="user-name-label">{currentUser.name}</span>
-                <button type="button" className="btn-logout-chip" onClick={logoutUser}>Logout</button>
+                <span className="user-name-label">
+                  {currentUser.name}
+                </span>
+
+                <button
+                  type="button"
+                  className="btn-logout-chip"
+                  onClick={logoutUser}
+                >
+                  Logout
+                </button>
               </div>
             ) : (
-              <Link to="/marketplace/login" className="btn-header-login">Seller Login</Link>
+              <Link
+                to="/marketplace/login"
+                className="btn-header-login"
+              >
+                Seller Login
+              </Link>
             )}
           </div>
         </div>
@@ -68,7 +87,14 @@ function MarketplaceLayout() {
       {notice && (
         <div className="notice-bar" role="status">
           <span>{notice}</span>
-          <button type="button" onClick={() => setNotice('')} aria-label="Close">×</button>
+
+          <button
+            type="button"
+            onClick={() => setNotice('')}
+            aria-label="Close"
+          >
+            ×
+          </button>
         </div>
       )}
 
@@ -80,11 +106,8 @@ function MarketplaceLayout() {
 }
 
 function AppShell() {
-  const { currentUser } = useAuth();
-  const [isConsultationOpen, setIsConsultationOpen] = useState(false);
-
-  const openConsultation = () => setIsConsultationOpen(true);
-  const closeConsultation = () => setIsConsultationOpen(false);
+  // Seller authentication comes from MarketplaceContext
+  const { currentUser } = useMarketplace();
 
   return (
     <div className="app-layout">
@@ -94,10 +117,7 @@ function AppShell() {
         <Routes>
           <Route path="/" element={<Home />} />
 
-          <Route
-            path="/farm-health"
-            element={<FarmHealth onOpenConsultation={openConsultation} />}
-          />
+          <Route path="/farm-health" element={<FarmHealth />} />
           <Route path="/go-green" element={<GoGreen />} />
           <Route path="/schemes" element={<Schemes />} />
           <Route path="/consultation" element={<Consultation />} />
@@ -106,19 +126,56 @@ function AppShell() {
           <Route path="/profile" element={<Profile />} />
           <Route path="/leaf-analyzer" element={<LeafAnalyzer />} />
           <Route path="/about" element={<About />} />
-          <Route path="/consultation/consultant" element={<ProtectedRoute role="consultant" redirectTo="/profile?role=consultant&redirect=%2Fconsultation%2Fconsultant"><Consultation consultantView /></ProtectedRoute>} />
-          <Route path="/services/provider" element={<ProtectedRoute role="service_provider" redirectTo="/profile?role=service_provider&redirect=%2Fservices%2Fprovider"><FarmHub providerView /></ProtectedRoute>} />
+
+          <Route
+            path="/consultation/consultant"
+            element={
+              <ProtectedRoute
+                role="consultant"
+                redirectTo="/profile?role=consultant&redirect=%2Fconsultation%2Fconsultant"
+              >
+                <Consultation consultantView />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/services/provider"
+            element={
+              <ProtectedRoute
+                role="service_provider"
+                redirectTo="/profile?role=service_provider&redirect=%2Fservices%2Fprovider"
+              >
+                <FarmHub providerView />
+              </ProtectedRoute>
+            }
+          />
 
           <Route path="/marketplace" element={<MarketplaceLayout />}>
             <Route index element={<BuyerMarketplace />} />
+
             <Route path="mandi" element={<MandiLineGraph />} />
-            <Route path="seller-profile/:sellerId" element={<ViewSellerPage />} />
+
+            <Route
+              path="seller-profile/:sellerId"
+              element={<ViewSellerPage />}
+            />
+
             <Route path="login" element={<SellerAuth />} />
+
             <Route
               path="seller"
-              element={currentUser ? <SellerDashboard /> : <Navigate to="/marketplace/login" replace />}
+              element={
+                currentUser
+                  ? <SellerDashboard />
+                  : <Navigate to="/marketplace/login" replace />
+              }
             />
-            <Route path="*" element={<Navigate to="/marketplace" replace />} />
+
+            <Route
+              path="*"
+              element={<Navigate to="/marketplace" replace />}
+            />
           </Route>
 
           <Route path="*" element={<NotFound />} />
@@ -126,11 +183,6 @@ function AppShell() {
       </div>
 
       <Footer />
-
-      <ExpertConsultationModal
-        isOpen={isConsultationOpen}
-        onClose={closeConsultation}
-      />
     </div>
   );
 }
@@ -148,5 +200,3 @@ export default function App() {
     </ToastProvider>
   );
 }
-
-
