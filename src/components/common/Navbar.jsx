@@ -93,13 +93,7 @@ export default function Navbar({ onOpenConsultation }) {
           >
             Leaf Analyzer
           </NavLink>
-          <NavLink
-            to="/schemes"
-            className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
-            onClick={closeMenu}
-          >
-            Govt Schemes
-          </NavLink>
+        
 
           <NavLink
             to="/marketplace"

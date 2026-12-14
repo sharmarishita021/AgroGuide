@@ -4,7 +4,7 @@ import { ToastProvider } from './context/ToastContext';
 import { AuthProvider } from './context/AuthContext';
 import { MarketplaceProvider, useMarketplace } from './context/MarketplaceContext';
 import './Marketplace.css';
-
+import ProductCardTest from './components/ProductCard.test';
 import Navbar from './components/common/Navbar';
 import Footer from './components/common/Footer';
 import ProtectedRoute from './components/common/ProtectedRoute';
@@ -123,6 +123,7 @@ function AppShell() {
           <Route path="/profile" element={<Profile />} />
           <Route path="/leaf-analyzer" element={<LeafAnalyzer />} />
           <Route path="/about" element={<About />} />
+  <Route path="/test" element={<ProductCardTest />} />
 
           <Route
             path="/consultation/consultant"
