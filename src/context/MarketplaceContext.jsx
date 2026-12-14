@@ -172,10 +172,6 @@ export function MarketplaceProvider({ children }) {
   const [currentUser, setCurrentUser] = useState(null);
   const [notice, setNotice] = useState('');
 
-  // Mandi JSON API state
-  const [mandiCrops, setMandiCrops] = useState([]);
-  const [mandiLoading, setMandiLoading] = useState(true);
-  const [mandiError, setMandiError] = useState('');
 
   const showNotice = useCallback((msg) => {
     setNotice(msg);
@@ -224,27 +220,7 @@ export function MarketplaceProvider({ children }) {
     }
   }, []);
 
-  // 2. Fetch Mandi JSON API normally using fetch() with error handling
-  const fetchMandiPrices = useCallback(async () => {
-    setMandiLoading(true);
-    setMandiError('');
-    try {
-      const response = await fetch('/mandiPrices.json');
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}: Failed to fetch Mandi prices.`);
-      }
-      const data = await response.json();
-      setMandiCrops(data.crops || []);
-    } catch (err) {
-      setMandiError(err.message || 'Unable to load Mandi prices.');
-    } finally {
-      setMandiLoading(false);
-    }
-  }, []);
 
-  useEffect(() => {
-    fetchMandiPrices();
-  }, [fetchMandiPrices]);
 
   // 3. Persist changes to localStorage
   useEffect(() => {
@@ -464,10 +440,6 @@ export function MarketplaceProvider({ children }) {
         notice,
         setNotice,
         stats,
-        mandiCrops,
-        mandiLoading,
-        mandiError,
-        fetchMandiPrices,
         registerUser,
         loginUser,
         logoutUser,

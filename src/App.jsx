@@ -19,7 +19,6 @@ import FarmHub from './pages/FarmHub';
 import About from './pages/About';
 import NotFound from './pages/NotFound';
 import BuyerMarketplace from './pages/BuyerMarketplace';
-import MandiLineGraph from './pages/MandiLineGraph';
 import SellerAuth from './pages/SellerAuth';
 import SellerDashboard from './pages/SellerDashboard';
 import ViewSellerPage from './pages/ViewSellerPage';
@@ -52,9 +51,7 @@ function MarketplaceLayout() {
               Seller Mode {!currentUser && '🔒'}
             </NavLink>
 
-            <NavLink to="/marketplace/mandi" className={navClass}>
-              Mandi Prices
-            </NavLink>
+           
           </nav>
 
           <div className="header-right">
@@ -154,7 +151,7 @@ function AppShell() {
           <Route path="/marketplace" element={<MarketplaceLayout />}>
             <Route index element={<BuyerMarketplace />} />
 
-            <Route path="mandi" element={<MandiLineGraph />} />
+          
 
             <Route
               path="seller-profile/:sellerId"
